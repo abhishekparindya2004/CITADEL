@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account Dashboard | Citadel Hotel</title>
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .section.dashboard-main-area {
+      padding-top: 30px;
+    }
+
+    .dashboard-shell {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .profile-mini-card {
+      width: fit-content;
+      min-width: 240px;
+      margin: -42px 0 28px 7%;
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background:
+        radial-gradient(circle at top left, rgba(242,194,122,.18), transparent 40%),
+        rgba(9,20,24,.97);
+      border: 1px solid rgba(217,173,106,.38);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 25px 55px rgba(0,0,0,.45);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .profile-mini-card:hover {
+      transform: translateY(-4px);
+      border-color: #d9ad6a;
+      box-shadow: 0 20px 45px rgba(217,173,106,.16);
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg,#f2c27a,#a87633);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-size: 26px;
+      font-weight: 700;
+      box-shadow: 0 0 25px rgba(217,173,106,.28);
+    }
+
+    .account-name {
+      color: #f5f1e8;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .account-tier {
+      color: #d9ad6a;
+      font-size: 13px;
+    }
+
+    .dashboard-controls {
+      max-width: 1250px;
+      margin: 0 auto 25px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .control-card,
+    .overview-card,
+    .panel,
+    .stat,
+    .service-item,
+    .check-card,
+    .review-display-card {
+      background: rgba(9,20,24,.96);
+      border: 1px solid rgba(217,173,106,.28);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.28);
+    }
+
+    .control-card h3,
+    .overview-card h3,
+    .panel h3,
+    .service-item h3,
+    .check-card h3,
+    .review-display-card h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      margin-bottom: 12px;
+    }
+
+    .dashboard-select {
+      margin: 0;
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.28);
+      border-radius: 10px;
+      padding: 14px;
+      color: #f5f1e8;
+      width: 100%;
+      font-family: "Poppins", sans-serif;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .quick-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .quick-feature {
+      background:
+        radial-gradient(circle at top, rgba(217,173,106,.16), transparent 45%),
+        #071014;
+      border: 1px solid rgba(217,173,106,.22);
+      border-radius: 15px;
+      padding: 15px 10px;
+      text-align: center;
+      color: #ddd;
+      cursor: pointer;
+      transition: .3s;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .quick-feature:hover {
+      transform: translateY(-5px);
+      border-color: #d9ad6a;
+      box-shadow: 0 15px 30px rgba(217,173,106,.12);
+    }
+
+    .quick-feature span {
+      font-size: 25px;
+      color: #f2c27a;
+    }
+
+    .quick-feature strong {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .overview-footer-section {
+      max-width: 1250px;
+      margin: 40px auto 0;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat span {
+      color: #ccc;
+      font-size: 13px;
+    }
+
+    .stat h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      font-size: 34px;
+      margin-top: 6px;
+    }
+
+    .gold-icon {
+      color: #f2c27a;
+      margin-right: 7px;
+      text-shadow: 0 0 12px rgba(217,173,106,.35);
+    }
+
+    .dashboard-section {
+      display: none;
+      animation: fadeIn .3s ease;
+    }
+
+    .dashboard-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 8px;
+      padding: 14px;
+      color: #fff;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #d9ad6a;
+      box-shadow: 0 0 14px rgba(217,173,106,.18);
+    }
+
+    .gold-btn {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg,#f2c27a,#d9ad6a,#a87633);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(217,173,106,.25);
+    }
+
+    .outline-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(217,173,106,.45);
+      color: #d9ad6a;
+      background: transparent;
+      cursor: pointer;
+      transition: .3s;
+      text-decoration: none;
+    }
+
+    .outline-btn:hover {
+      background: #d9ad6a;
+      color: #111;
+    }
+
+    .bottom-account-actions {
+      max-width: 1250px;
+      margin: 40px auto 25px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logout-btn {
+      border-color: rgba(231,76,60,.55);
+      color: #ff7b6e;
+    }
+
+    .logout-btn:hover {
+      background: #e74c3c;
+      color: white;
+      border-color: #e74c3c;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #ddd;
+      overflow: hidden;
+    }
+
+    .table th,
+    .table td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(217,173,106,.18);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .table th {
+      color: #d9ad6a;
+      font-family: "Cinzel", serif;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .confirmed {
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+      background: rgba(46,204,113,.12);
+    }
+
+    .cancelled {
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+      background: rgba(231,76,60,.12);
+    }
+
+    .payment-layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .payment-card {
+      min-height: 220px;
+      border-radius: 22px;
+      padding: 25px;
+      background:
+        radial-gradient(circle at top right,rgba(242,194,122,.38),transparent 30%),
+        linear-gradient(135deg,#091418,#111,#071014);
+      border: 1px solid rgba(217,173,106,.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .payment-card::after {
+      content: "CITADEL";
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      font-family: "Cinzel", serif;
+      color: rgba(217,173,106,.18);
+      font-size: 42px;
+      letter-spacing: 5px;
+    }
+
+    .card-chip {
+      width: 52px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg,#f2c27a,#a87633);
+      margin-bottom: 35px;
+    }
+
+    .card-number {
+      color: #f5f1e8;
+      letter-spacing: 3px;
+      font-size: 20px;
+      margin-bottom: 22px;
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      color: #d9ad6a;
+      font-size: 13px;
+    }
+
+    .no-card {
+      text-align: center;
+      padding: 35px;
+      border: 1px dashed rgba(217,173,106,.35);
+      border-radius: 18px;
+      color: #ccc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 22px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .service-item {
+      transition: .3s;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+      border-color: #d9ad6a;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .service-icon,
+    .check-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(217,173,106,.12);
+      border: 1px solid rgba(217,173,106,.35);
+      color: #f2c27a;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .checkin-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .check-card {
+      text-align: center;
+    }
+
+    .notify {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      padding: 15px;
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.18);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      color: #ccc;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(217,173,106,.15);
+      color: #f2c27a;
+      border: 1px solid rgba(217,173,106,.4);
+      font-size: 12px;
+    }
+
+    .review-hero {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .review-score {
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(242,194,122,.18), transparent 40%),
+        rgba(7,16,20,.9);
+      border: 1px solid rgba(217,173,106,.28);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .score-number {
+      font-family: "Cinzel", serif;
+      color: #f2c27a;
+      font-size: 66px;
+      line-height: 1;
+    }
+
+    .stars {
+      color: #f2c27a;
+      font-size: 24px;
+      letter-spacing: 4px;
+      margin: 10px 0;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-display-card {
+      padding: 18px;
+    }
+
+    .review-display-card p {
+      color: #ddd;
+    }
+
+    .support-launcher {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      z-index: 1200;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 20px;
+      background: linear-gradient(135deg,#f2c27a,#a87633);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(0,0,0,.45);
+    }
+
+    .support-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 430px;
+      max-width: 96vw;
+      height: 100vh;
+      background: #071014;
+      border-left: 1px solid rgba(217,173,106,.35);
+      z-index: 1300;
+      box-shadow: -20px 0 55px rgba(0,0,0,.55);
+      transition: .35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .support-drawer.open {
+      right: 0;
+    }
+
+    .support-header {
+      padding: 22px;
+      border-bottom: 1px solid rgba(217,173,106,.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at top left, rgba(242,194,122,.17), transparent 45%),
+        #091418;
+    }
+
+    .support-header h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+    }
+
+    .close-chat {
+      background: transparent;
+      border: 1px solid rgba(217,173,106,.35);
+      color: #d9ad6a;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .chat-window {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top left, rgba(217,173,106,.10), transparent 35%),
+        #050b0d;
+    }
+
+    .chat-msg {
+      padding: 13px 16px;
+      border-radius: 15px;
+      margin-bottom: 12px;
+      max-width: 86%;
+      line-height: 1.6;
+    }
+
+    .bot {
+      background: #102026;
+      color: #ddd;
+      border: 1px solid rgba(217,173,106,.15);
+    }
+
+    .user {
+      background: linear-gradient(135deg,#f2c27a,#a87633);
+      color: #111;
+      margin-left: auto;
+      font-weight: 500;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+      padding: 16px;
+      border-top: 1px solid rgba(217,173,106,.18);
+      background: #091418;
+    }
+
+    .chat-input input {
+      margin: 0;
+    }
+
+    .message {
+      margin-top: 12px;
+      color: #d9ad6a;
+      font-weight: 500;
+    }
+
+    .booking-action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(217,173,106,.4);
+      background: transparent;
+      color: #d9ad6a;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .mini-btn:hover {
+      background: #d9ad6a;
+      color: #111;
+    }
+
+    .danger {
+      color: #e74c3c;
+      border-color: rgba(231,76,60,.55);
+    }
+
+    .danger:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    @media(max-width: 1000px) {
+      .dashboard-controls,
+      .dashboard-grid,
+      .service-grid,
+      .grid-2,
+      .payment-layout,
+      .review-hero,
+      .checkin-grid,
+      .quick-feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .profile-mini-card {
+        margin: -30px 5% 28px;
+      }
+
+      .bottom-account-actions {
+        margin-right: 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="account.html" class="active">My Account</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">
+      MY ACCOUNT DASHBOARD
+    </h1>
+    <p class="tagline">Manage bookings, payments, loyalty rewards, reviews, check-in, services, and support.</p>
+  </div>
+</section>
+
+<div class="profile-mini-card" onclick="showTab('profile')">
+  <div class="avatar" id="avatarLetter">A</div>
+  <div>
+    <div class="account-name" data-user-name>Abhishek</div>
+    <div class="account-tier" id="tierText">Silver Member</div>
+  </div>
+</div>
+
+<section class="section dashboard-main-area">
+  <div class="dashboard-shell">
+
+    <div class="dashboard-controls">
+      <div class="control-card">
+        <h3><span class="gold-icon">⚜</span>Dashboard Menu</h3>
+        <select class="dashboard-select" id="dashboardSelect" onchange="showTab(this.value)">
+          <option value="bookings">🛏 Booking Management</option>
+          <option value="payments">💳 Payments</option>
+          <option value="wishlist">♡ Wishlist</option>
+          <option value="notifications">🔔 Notifications</option>
+          <option value="loyalty">👑 Loyalty Program</option>
+          <option value="reviews">⭐ Reviews</option>
+          <option value="checkin">🪪 Online Check-In</option>
+          <option value="services">🛎 Service Requests</option>
+          <option value="support">💬 Support Center</option>
+        </select>
+      </div>
+
+      <div class="control-card">
+        <h3><span class="gold-icon">✦</span>Quick Access</h3>
+        <div class="quick-feature-grid">
+          <div class="quick-feature" onclick="showTab('bookings')"><span>🛏</span><strong>Bookings</strong></div>
+          <div class="quick-feature" onclick="showTab('payments')"><span>💳</span><strong>Payments</strong></div>
+          <div class="quick-feature" onclick="showTab('reviews')"><span>⭐</span><strong>Reviews</strong></div>
+          <div class="quick-feature" onclick="showTab('checkin')"><span>🪪</span><strong>Check-In</strong></div>
+          <div class="quick-feature" onclick="showTab('services')"><span>🛎</span><strong>Services</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="dashboard-section" id="tab-profile">
+      <form id="profileForm" class="panel profile-card">
+        <h3><span class="gold-icon">👤</span>Personal Information</h3>
+        <input id="profileName" placeholder="Name">
+        <input id="profileEmail" placeholder="Email">
+        <input id="profilePhone" placeholder="Phone">
+        <input id="profileAddress" placeholder="Address">
+        <input id="profilePassword" type="password" placeholder="Change Password">
+        <button class="gold-btn" type="submit">Save Profile</button>
+        <p class="message" id="profileMessage"></p>
+      </form>
+    </section>
+
+    <section class="dashboard-section active" id="tab-bookings">
+      <div class="panel">
+        <h3><span class="gold-icon">🛏</span>Room Booking Management</h3>
+        <p>View current, upcoming, past stays, cancel booking, modify booking, print invoice and rebook previous stays.</p>
+        <br>
+
+        <input id="bookingSearch" placeholder="Search booking reference, room, or guest..." oninput="renderBookings()">
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Reservation No</th>
+              <th>Room</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-payments">
+      <div class="payment-layout">
+        <div class="panel">
+          <h3><span class="gold-icon">💳</span>Saved Card</h3>
+          <div id="savedCardBox"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Payment History</h3>
+          <p>Saved payment methods, invoices/receipts and refund status.</p>
+          <br>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Booking</th>
+                <th>Method</th>
+                <th>Amount</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="paymentRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-wishlist">
+      <div class="grid-2">
+        <div class="panel">
+          <h3><span class="gold-icon">♡</span>Favorite Rooms</h3>
+          <p id="favoriteRooms">Deluxe Room, Premium Suite, Presidential Suite</p>
+          <br>
+          <button class="gold-btn" onclick="location.href='rooms-suites.html'">Browse Rooms</button>
+        </div>
+
+        <div class="panel">
+          <h3><span class="gold-icon">🎁</span>Favorite Packages</h3>
+          <p>Weekend Escape, Honeymoon Offer, Spa Retreat</p>
+          <br>
+          <button class="gold-btn" onclick="location.href='special-offers.html'">View Offers</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-notifications">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center">
+          <h3><span class="gold-icon">🔔</span>Notifications</h3>
+          <button class="outline-btn danger" onclick="clearNotifications()">Clear Notifications</button>
+        </div>
+        <div id="notificationList"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-loyalty">
+      <div class="grid-2">
+        <div class="panel">
+          <h3><span class="gold-icon">👑</span>Reward Points</h3>
+          <p id="loyaltyBig" style="font-size:42px;color:#f2c27a">800</p>
+          <p>Membership levels unlock discounts, upgrades, dining benefits and late checkout perks.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Redeem Rewards</h3>
+          <p>Use 1,000 points for spa discount, 2,500 for room upgrade, 5,000 for one-night reward.</p>
+          <br>
+          <button class="gold-btn" onclick="redeemReward()">Redeem Now</button>
+          <p class="message" id="redeemMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-reviews">
+      <div class="review-hero">
+        <div class="review-score">
+          <div class="score-number">4.9</div>
+          <div class="stars">★★★★★</div>
+          <p style="color:#ccc">Average guest satisfaction score</p>
+        </div>
+
+        <div class="panel">
+          <h3><span class="gold-icon">⭐</span>Share Your Experience</h3>
+          <textarea id="reviewText" placeholder="Write your review about your stay, room, dining, spa or service experience..."></textarea>
+          <select id="reviewStars">
+            <option>★★★★★ 5 Stars</option>
+            <option>★★★★ 4 Stars</option>
+            <option>★★★ 3 Stars</option>
+          </select>
+          <button class="gold-btn" onclick="submitReview()">Submit Review</button>
+          <p class="message" id="reviewMessage"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Guest Reviews</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-checkin">
+      <div class="checkin-grid">
+        <div class="check-card">
+          <div class="check-icon" style="margin:auto auto 12px">🪪</div>
+          <h3>Upload ID</h3>
+          <p>Submit your identification document before arrival.</p>
+        </div>
+        <div class="check-card">
+          <div class="check-icon" style="margin:auto auto 12px">⏰</div>
+          <h3>Arrival Time</h3>
+          <p>Request early check-in or late check-out based on availability.</p>
+        </div>
+        <div class="check-card">
+          <div class="check-icon" style="margin:auto auto 12px">✅</div>
+          <h3>Fast Service</h3>
+          <p>Reduce waiting time at the reception desk.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3><span class="gold-icon">🪪</span>Online Check-In / Check-Out</h3>
+        <p>Complete digital check-in, upload ID, request early check-in, late check-out, or digital check-out.</p>
+        <br>
+        <input type="file" id="idUpload">
+        <select id="checkinRequest">
+          <option>Request Early Check-In</option>
+          <option>Request Late Check-Out</option>
+          <option>Digital Check-Out</option>
+        </select>
+        <textarea id="checkinNote" placeholder="Add arrival time, special notes, or reception request..."></textarea>
+        <button class="gold-btn" onclick="submitCheckin()">Submit Request</button>
+        <p class="message" id="checkinMessage"></p>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="tab-services">
+      <div class="service-grid">
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">🍽</div><h3>Room Service</h3></div><p>Order meals, drinks, desserts and late-night dining to your room.</p></div>
+          <button class="outline-btn" onclick="serviceRequest('Room Service')">Request</button>
+        </div>
+
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">💆</div><h3>Spa Booking</h3></div><p>Reserve massage, sauna, wellness therapy or relaxation packages.</p></div>
+          <button class="outline-btn" onclick="location.href='spa-wellness.html'">Book Spa</button>
+        </div>
+
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">🍷</div><h3>Restaurant Reservation</h3></div><p>Book your table for breakfast, dinner, private dining or celebrations.</p></div>
+          <button class="outline-btn" onclick="location.href='restaurant.html'">Reserve</button>
+        </div>
+
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">🚘</div><h3>Airport Pickup</h3></div><p>Request luxury airport transfer with driver and luggage support.</p></div>
+          <button class="outline-btn" onclick="location.href='airport-transfer.html'">Request</button>
+        </div>
+
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">🧹</div><h3>Housekeeping</h3></div><p>Request cleaning, towels, pillows, toiletries or room amenities.</p></div>
+          <button class="outline-btn" onclick="serviceRequest('Housekeeping')">Request</button>
+        </div>
+
+        <div class="service-item">
+          <div><div class="service-top"><div class="service-icon">🎧</div><h3>Complaint Management</h3></div><p>Send feedback directly to Citadel support for quick assistance.</p></div>
+          <button class="outline-btn" onclick="openSupport()">Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview-footer-section">
+      <div class="dashboard-grid">
+        <div class="stat"><span><span class="gold-icon">🏨</span>Reservations</span><h3 id="overviewBookings">2</h3></div>
+        <div class="stat"><span><span class="gold-icon">🛏</span>Active Stays</span><h3 id="overviewActive">0</h3></div>
+        <div class="stat"><span><span class="gold-icon">👑</span>Reward Points</span><h3 id="pointsValue">800</h3></div>
+        <div class="stat"><span><span class="gold-icon">✨</span>Membership</span><h3 id="membershipValue">Silver</h3></div>
+      </div>
+
+      <div class="overview-card">
+        <h3>Welcome, <span data-user-name>Abhishek</span></h3>
+        <p>Your Citadel dashboard gives you access to bookings, payments, service requests, reviews, loyalty rewards, saved rooms, notifications and online check-in.</p>
+        <br>
+        <button class="gold-btn" onclick="location.href='book-now.html'">Create New Booking</button>
+      </div>
+    </section>
+
+    <div class="bottom-account-actions">
+      <a class="outline-btn" href="account.html">Login / Sign Up</a>
+      <button class="outline-btn logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+</section>
+
+<button class="support-launcher" onclick="openSupport()">💬 Support</button>
+
+<aside class="support-drawer" id="supportDrawer">
+  <div class="support-header">
+    <h3>Citadel AI Support</h3>
+    <button class="close-chat" onclick="closeSupport()">✕</button>
+  </div>
+
+  <div id="chatWindow" class="chat-window">
+    <div class="chat-msg bot">Welcome to Citadel AI Support Center. I can help with bookings, payments, check-in, services, spa, restaurant reservations and airport transfers.</div>
+  </div>
+
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type your message...">
+    <button class="gold-btn" onclick="sendChat()">Send</button>
+  </div>
+</aside>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking with premium rooms, fine dining, wellness, events, customer dashboard, secure payment flow, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Hotel</h4>
+      <p><a href="rooms-suites.html">Rooms & Suites</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa & Wellness</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+    </div>
+
+    <div>
+      <h4>Guest Services</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty</a></p>
+      <p><a href="live-chat.html">Live Chat</a></p>
+      <p><a href="faq.html">FAQ</a></p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +1 234 567 8900</p>
+      <p>✉ info@citadelhotel.com</p>
+      <p>📍 123 Citadel Lane, Metropolis</p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  function getBookings() {
+    return JSON.parse(localStorage.getItem("citadelBookings")) || [];
+  }
+
+  function saveBookings(bookings) {
+    localStorage.setItem("citadelBookings", JSON.stringify(bookings));
+  }
+
+  function getUser() {
+    return JSON.parse(localStorage.getItem("citadelUser")) || {
+      name: "Abhishek",
+      email: "guest@citadelhotel.com",
+      phone: "",
+      address: ""
+    };
+  }
+
+  function saveUser(user) {
+    localStorage.setItem("citadelUser", JSON.stringify(user));
+  }
+
+  function setUserDetails() {
+    const user = getUser();
+    const names = document.querySelectorAll("[data-user-name]");
+    const firstLetter = user.name ? user.name.charAt(0).toUpperCase() : "A";
+
+    names.forEach(el => el.textContent = user.name || "Abhishek");
+    document.getElementById("avatarLetter").textContent = firstLetter;
+    document.getElementById("profileName").value = user.name || "";
+    document.getElementById("profileEmail").value = user.email || "";
+    document.getElementById("profilePhone").value = user.phone || "";
+    document.getElementById("profileAddress").value = user.address || "";
+  }
+
+  function getPoints(bookings) {
+    return 800;
+  }
+
+  function updateOverview() {
+    const bookings = getBookings().map(b => ({ status: "confirmed", ...b }));
+    const total = bookings.length || 2;
+    const active = bookings.filter(b => b.status !== "cancelled").length;
+
+    document.getElementById("overviewBookings").textContent = total;
+    document.getElementById("overviewActive").textContent = active;
+    document.getElementById("pointsValue").textContent = 800;
+    document.getElementById("loyaltyBig").textContent = 800;
+    document.getElementById("membershipValue").textContent = "Silver";
+    document.getElementById("tierText").textContent = "Silver Member";
+  }
+
+  function showTab(tab) {
+    if (tab === "support") {
+      openSupport();
+      return;
+    }
+
+    document.querySelectorAll(".dashboard-section").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById("tab-" + tab);
+    if (target) target.classList.add("active");
+
+    document.getElementById("dashboardSelect").value = tab;
+
+    if (tab === "bookings") renderBookings();
+    if (tab === "payments") renderPayments();
+  }
+
+  function renderBookings() {
+    const rows = document.getElementById("bookingRows");
+    const search = document.getElementById("bookingSearch").value.toLowerCase();
+
+    let bookings = getBookings().map(b => ({
+      code: b.code || "CTD00000",
+      room: b.room || "Deluxe Room",
+      checkin: b.checkin || "Not selected",
+      checkout: b.checkout || "Not selected",
+      status: b.status || "confirmed",
+      name: b.name || "Guest",
+      guests: b.guests || "2 Guests",
+      ...b
+    }));
+
+    if (bookings.length === 0) {
+      bookings = [
+        { code: "CTD24851", room: "Deluxe Room", checkin: "2026-07-10", checkout: "2026-07-12", status: "cancelled", name: "Abhishek", guests: "2 Guests" },
+        { code: "CTD90716", room: "Premium Suite", checkin: "2026-08-05", checkout: "2026-08-07", status: "cancelled", name: "Abhishek", guests: "2 Guests" }
+      ];
+    }
+
+    bookings = bookings.filter(b => {
+      const text = `${b.code} ${b.room} ${b.name} ${b.status}`.toLowerCase();
+      return text.includes(search);
+    });
+
+    if (bookings.length === 0) {
+      rows.innerHTML = `<tr><td colspan="6">No bookings found. <a href="book-now.html" style="color:#d9ad6a">Create a booking</a></td></tr>`;
+      return;
+    }
+
+    rows.innerHTML = bookings.map(b => `
+      <tr>
+        <td>${b.code}</td>
+        <td>${b.room}</td>
+        <td>${b.checkin}</td>
+        <td>${b.checkout}</td>
+        <td><span class="status ${b.status === "cancelled" ? "cancelled" : "confirmed"}">${b.status === "cancelled" ? "Cancelled" : "Confirmed"}</span></td>
+        <td>
+          <div class="booking-action-row">
+            <button class="mini-btn" onclick="printBooking('${b.code}')">Print</button>
+            <button class="mini-btn" onclick="downloadBooking('${b.code}')">Download</button>
+            ${b.status !== "cancelled" ? `<button class="mini-btn danger" onclick="cancelBooking('${b.code}')">Cancel</button>` : ""}
+          </div>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function renderPayments() {
+    const rows = document.getElementById("paymentRows");
+    const bookings = getBookings();
+
+    if (bookings.length === 0) {
+      rows.innerHTML = `<tr><td colspan="4">No payment history available.</td></tr>`;
+      return;
+    }
+
+    rows.innerHTML = bookings.map(b => `
+      <tr>
+        <td>${b.code || "CTD00000"}</td>
+        <td>${b.payment || "Pay at Hotel"}</td>
+        <td>$${b.price || "120"}</td>
+        <td><button class="mini-btn" onclick="printBooking('${b.code}')">Receipt</button></td>
+      </tr>
+    `).join("");
+  }
+
+  function renderSavedCard() {
+    const box = document.getElementById("savedCardBox");
+    const hasCard = localStorage.getItem("citadelCardRemoved") !== "true";
+
+    if (!hasCard) {
+      box.innerHTML = `
+        <div class="no-card">
+          <h3>No Saved Card</h3>
+          <p>Your saved card has been removed from this browser demo.</p>
+          <br>
+          <button class="gold-btn" onclick="restoreCard()">Add Demo Card</button>
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="payment-card">
+        <div class="card-chip"></div>
+        <div class="card-number">•••• •••• •••• 2458</div>
+        <div class="card-row"><span>Saved Credit Card</span><span>Primary</span></div>
+      </div>
+      <button class="outline-btn danger" onclick="removeCard()">Remove Card</button>
+    `;
+  }
+
+  function removeCard() {
+    if (!confirm("Remove saved card?")) return;
+    localStorage.setItem("citadelCardRemoved", "true");
+    renderSavedCard();
+  }
+
+  function restoreCard() {
+    localStorage.removeItem("citadelCardRemoved");
+    renderSavedCard();
+  }
+
+  function cancelBooking(code) {
+    if (!confirm("Are you sure you want to cancel this booking?")) return;
+
+    const updated = getBookings().map(b => {
+      if (b.code === code) return { ...b, status: "cancelled" };
+      return b;
+    });
+
+    saveBookings(updated);
+    renderBookings();
+    updateOverview();
+  }
+
+  function printBooking(code) {
+    alert("Invoice print demo for booking " + code);
+  }
+
+  function downloadBooking(code) {
+    const content = `Citadel Hotel Booking Details\n\nReference: ${code}\nThank you for choosing Citadel Hotel.`;
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = `${code}-citadel-booking.txt`;
+    link.click();
+  }
+
+  document.getElementById("profileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const current = getUser();
+
+    const user = {
+      ...current,
+      name: document.getElementById("profileName").value.trim(),
+      email: document.getElementById("profileEmail").value.trim(),
+      phone: document.getElementById("profilePhone").value.trim(),
+      address: document.getElementById("profileAddress").value.trim()
+    };
+
+    saveUser(user);
+    setUserDetails();
+
+    document.getElementById("profileMessage").textContent = "Profile updated successfully.";
+  });
+
+  function loadNotifications() {
+    const list = document.getElementById("notificationList");
+    const hidden = localStorage.getItem("citadelNotificationsCleared") === "true";
+    const bookings = getBookings();
+
+    if (hidden) {
+      list.innerHTML = `<p style="color:#ccc">No notifications available.</p>`;
+      return;
+    }
+
+    list.innerHTML = `
+      <div class="notify"><span><span class="gold-icon">✅</span>Booking confirmation sent to your email.</span><span class="badge">New</span></div>
+      <div class="notify"><span><span class="gold-icon">🏨</span>You have ${bookings.length || 2} booking(s) saved in this browser.</span><span class="badge">Info</span></div>
+      <div class="notify"><span><span class="gold-icon">⏰</span>Check-in reminder appears 24 hours before arrival.</span><span class="badge">Reminder</span></div>
+      <div class="notify"><span><span class="gold-icon">🎁</span>Exclusive member discount available for spa and dining.</span><span class="badge">Offer</span></div>
+    `;
+  }
+
+  function clearNotifications() {
+    localStorage.setItem("citadelNotificationsCleared", "true");
+    loadNotifications();
+  }
+
+  function submitReview() {
+    const text = document.getElementById("reviewText").value.trim();
+    const stars = document.getElementById("reviewStars").value;
+
+    if (!text) {
+      document.getElementById("reviewMessage").textContent = "Please write a review first.";
+      return;
+    }
+
+    const reviews = JSON.parse(localStorage.getItem("citadelReviews")) || [];
+    reviews.push({ text, stars, date: new Date().toLocaleDateString() });
+    localStorage.setItem("citadelReviews", JSON.stringify(reviews));
+
+    document.getElementById("reviewText").value = "";
+    document.getElementById("reviewMessage").textContent = "Review submitted successfully.";
+    loadReviews();
+  }
+
+  function loadReviews() {
+    const list = document.getElementById("reviewList");
+    const reviews = JSON.parse(localStorage.getItem("citadelReviews")) || [];
+
+    if (reviews.length === 0) {
+      list.innerHTML = `
+        <div class="review-display-card">
+          <h3>★★★★★ Elegant stay</h3>
+          <p>“Beautiful luxury atmosphere, excellent room service and friendly staff.”</p>
+          <small style="color:#d9ad6a">Sample guest review</small>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = reviews.map(r => `
+      <div class="review-display-card">
+        <h3>${r.stars}</h3>
+        <p>“${r.text}”</p>
+        <small style="color:#d9ad6a">${r.date || "Guest Review"}</small>
+      </div>
+    `).join("");
+  }
+
+  function submitCheckin() {
+    const request = document.getElementById("checkinRequest").value;
+    const note = document.getElementById("checkinNote").value.trim();
+    document.getElementById("checkinMessage").textContent =
+      request + " submitted successfully." + (note ? " Note added." : "");
+  }
+
+  function serviceRequest(service) {
+    alert(service + " request sent to Citadel support.");
+  }
+
+  function redeemReward() {
+    document.getElementById("redeemMessage").textContent = "Reward redemption request submitted.";
+  }
+
+  function openSupport() {
+    document.getElementById("supportDrawer").classList.add("open");
+  }
+
+  function closeSupport() {
+    document.getElementById("supportDrawer").classList.remove("open");
+  }
+
+  function sendChat() {
+    const input = document.getElementById("chatInput");
+    const win = document.getElementById("chatWindow");
+
+    if (!input.value.trim()) return;
+
+    const text = input.value.trim();
+    win.innerHTML += `<div class="chat-msg user">${text}</div>`;
+    input.value = "";
+
+    setTimeout(() => {
+      win.innerHTML += `<div class="chat-msg bot">${getBotReply(text)}</div>`;
+      win.scrollTop = win.scrollHeight;
+    }, 500);
+  }
+
+  function getBotReply(text) {
+    const t = text.toLowerCase();
+
+    if (t.includes("booking")) return "I can help with booking details. Open Booking Management or create a new reservation from Book Now.";
+    if (t.includes("spa")) return "Spa bookings are available from the Service Requests tab or Spa & Wellness page.";
+    if (t.includes("airport")) return "Airport pickup and drop-off can be requested from Service Requests or Airport Transfer page.";
+    if (t.includes("payment") || t.includes("card")) return "Payment details and saved cards can be managed from the Payments tab.";
+    if (t.includes("check")) return "Online check-in and late checkout requests are available in the Online Check-In tab.";
+
+    return "Thank you for contacting Citadel AI Support. Our team can help with rooms, payments, check-in, services, spa, dining and airport transfers.";
+  }
+
+  function logout() {
+    localStorage.removeItem("citadelLoggedIn");
+    alert("Logged out successfully.");
+    window.location.href = "index.html";
+  }
+
+  document.getElementById("chatInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") sendChat();
+  });
+
+  setUserDetails();
+  updateOverview();
+  renderBookings();
+  renderPayments();
+  renderSavedCard();
+  loadNotifications();
+  loadReviews();
+</script>
+
+</body>
+</html>

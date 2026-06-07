@@ -1,0 +1,96 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#020406;color:#f5f1e8;font-family:"Poppins",sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+:root{--bg:#071014;--panel:#091418;--gold:#d9ad6a;--gold2:#e2b971;--muted:#b8b8b8;--border:rgba(212,168,95,.28)}
+.page{width:100%;min-height:100vh;background:var(--bg);overflow:hidden}
+.topbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(3,7,8,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:18px 7%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:"Cinzel",serif;color:var(--gold2);font-size:25px;letter-spacing:5px;font-weight:700}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-size:13px;color:#f5f1e8;transition:.3s}
+nav a:hover,.active{color:var(--gold)}
+.book-btn,.primary-btn,.gold-btn{border:1px solid #b88a4a;color:#120d07;background:linear-gradient(135deg,#e2b971,#a87633);padding:12px 22px;border-radius:5px;font-family:"Cinzel",serif;font-weight:700;letter-spacing:1px;cursor:pointer;display:inline-block}
+.outline-btn{background:transparent;color:var(--gold2);border:1px solid #b88a4a;padding:12px 22px;border-radius:5px;font-family:"Cinzel",serif;cursor:pointer;display:inline-block}
+.menu{display:none;color:var(--gold);font-size:30px;cursor:pointer}
+.hero{min-height:92vh;background:linear-gradient(to bottom,rgba(2,4,6,.35),#071014 95%),url("images/citadel.avif") center/cover;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 7% 80px}
+.hero.small{min-height:54vh}
+.hero-content{max-width:900px}
+.castle{font-size:70px;color:var(--gold)}
+.logo{font-family:"Cinzel",serif;font-size:clamp(54px,9vw,120px);letter-spacing:18px;color:#e7c187}
+.hotel{font-family:"Cinzel",serif;letter-spacing:18px;color:#d9b378;font-size:24px}
+.tagline{margin:25px auto;font-family:"Cinzel",serif;letter-spacing:5px;font-size:18px;color:var(--gold)}
+.hero-text{max-width:760px;margin:20px auto;color:#ddd}
+.section{padding:80px 7%}
+.section-title{font-family:"Cinzel",serif;color:var(--gold);text-align:center;letter-spacing:2px;margin-bottom:35px;font-size:34px}
+.section-subtitle{text-align:center;color:var(--muted);max-width:760px;margin:-20px auto 40px}
+.grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.grid-2{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.grid-4{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.booking-flow{max-width:1200px;margin:auto;display:grid;gap:30px;position:relative}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.step{background:rgba(7,20,24,.9);border:1px solid rgba(217,173,106,.18);border-radius:999px;padding:14px 18px;text-align:center;color:#ccc;font-size:13px;font-weight:600}
+.step.active{background:linear-gradient(135deg,#d9ad6a,#a87633);color:#111;border-color:transparent}
+.room-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mini-room{display:flex;flex-direction:column;gap:14px;background:rgba(9,20,24,.96);border:1px solid rgba(217,173,106,.22);border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s}
+.mini-room:hover{transform:translateY(-5px);border-color:#d9ad6a}
+.mini-room img{width:100%;height:200px;object-fit:cover}
+.mini-room div{padding:18px}
+.mini-room h3{font-family:"Cinzel",serif;color:var(--gold);font-size:18px;margin-bottom:8px}
+.mini-room p{color:#ccc;font-size:14px}
+.card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.card{transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.card img{height:260px;width:100%;object-fit:cover}
+.card-content,.panel{padding:24px}
+.card h3,.panel h3{font-family:"Cinzel",serif;color:var(--gold);font-size:22px;margin-bottom:10px}
+.card p,.panel p{color:#ccc;font-size:14px}
+.price{color:var(--gold2);font-weight:600;margin-top:12px}
+.booking-card{max-width:1150px;margin:-70px auto 60px;background:rgba(5,13,16,.97);border:1px solid rgba(212,168,95,.45);border-radius:20px;padding:35px;position:relative;box-shadow:0 25px 55px rgba(0,0,0,.7)}
+.booking-row{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:end}
+.field{border-bottom:1px solid #25353a;padding-bottom:10px}
+label{display:block;color:#d6ad70;font-size:12px;margin-bottom:8px;letter-spacing:.5px}
+input,select,textarea{width:100%;background:transparent;border:none;outline:none;color:#fff;font-size:15px;font-family:"Poppins",sans-serif}
+textarea{resize:none;min-height:130px}
+select option{color:#111}
+.message{margin-top:18px;text-align:center;color:var(--gold2);font-weight:500}
+.form-box{max-width:900px;margin:auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:30px}
+.form-box input,.form-box textarea,.form-box select{background:#060d10;border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:15px}
+.features{max-width:1100px;margin:40px auto;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:18px;background:#081216;overflow:hidden}
+.feature{text-align:center;padding:35px 15px;border-right:1px solid rgba(212,168,95,.2)}
+.feature:last-child{border-right:none}
+.feature .icon{font-size:38px;margin-bottom:12px}
+.feature h4{font-family:"Cinzel",serif;color:var(--gold);font-size:18px}
+.feature p{color:#ccc;font-size:14px}
+.review{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:25px;color:#ccc}
+.stars{color:var(--gold2);font-size:20px;margin-bottom:10px}
+.chat-box{max-width:800px;margin:auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.chat-window{height:320px;overflow:auto;padding:20px;background:#050b0d}
+.chat-msg{padding:12px 15px;border-radius:14px;margin-bottom:12px;max-width:75%}
+.bot{background:#102026;color:#ddd}
+.user{background:#a87633;color:#111;margin-left:auto}
+.chat-input{display:flex;gap:10px;padding:15px}
+.chat-input input{background:#050b0d;border:1px solid var(--border);border-radius:8px;padding:13px}
+.gallery{columns:3 280px;column-gap:18px;max-width:1200px;margin:auto}
+.gallery img{width:100%;margin-bottom:18px;border-radius:14px;border:1px solid var(--border)}
+footer{background:#030708;padding:55px 7% 25px;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;max-width:1200px;margin:auto}
+.footer-logo{font-family:"Cinzel",serif;color:var(--gold);font-size:34px;letter-spacing:6px;margin-bottom:15px}
+footer p,footer a{color:#aaa;font-size:14px;line-height:2}
+footer h4{color:var(--gold);margin-bottom:15px;font-family:"Cinzel",serif}
+.copyright{text-align:center;color:#777;margin-top:35px;font-size:13px}
+.table{width:100%;border-collapse:collapse;color:#ddd}
+.table th,.table td{padding:14px;border-bottom:1px solid var(--border);text-align:left}
+.table th{color:var(--gold)}
+@media(max-width:1000px){
+nav{display:none;position:absolute;top:68px;right:7%;background:#071014;width:260px;padding:20px;flex-direction:column;border:1px solid var(--border);border-radius:12px;align-items:flex-start}
+nav.active{display:flex}
+.menu{display:block}
+.booking-row,.grid,.grid-2,.footer-grid{grid-template-columns:1fr}
+.grid-4,.features{grid-template-columns:1fr 1fr}
+.logo{letter-spacing:8px}.hotel{letter-spacing:10px}
+}
+@media(max-width:560px){
+.hero{padding:120px 5% 60px}.section{padding:60px 5%}.booking-card{margin:-50px 5% 50px;padding:24px}.grid-4,.features{grid-template-columns:1fr}.logo{font-size:46px}.tagline{font-size:13px}.brand{font-size:19px}.footer-grid{gap:20px}
+}

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Room Details | Citadel Hotel</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .header-buttons{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .login-btn{
+      padding:12px 24px;
+      border:1px solid #d9ad6a;
+      border-radius:5px;
+      background:transparent;
+      color:#d9ad6a;
+      font-family:"Cinzel", serif;
+      letter-spacing:1px;
+      transition:.3s;
+    }
+
+    .login-btn:hover{
+      background:#d9ad6a;
+      color:#111;
+      box-shadow:0 10px 25px rgba(217,173,106,.3);
+    }
+
+    .room-detail-hero{
+      min-height:70vh;
+      padding:130px 7% 80px;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(rgba(0,0,0,.35),rgba(7,16,20,.95)),
+        var(--room-img) center/cover;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .room-detail-hero::before,
+    .room-detail-hero::after{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      border:1px solid rgba(217,173,106,.23);
+      animation:floatGlow 7s infinite ease-in-out;
+    }
+
+    .room-detail-hero::before{
+      top:20%;
+      right:8%;
+    }
+
+    .room-detail-hero::after{
+      bottom:12%;
+      left:6%;
+      animation-delay:2s;
+    }
+
+    @keyframes floatGlow{
+      0%,100%{transform:translateY(0) scale(1);opacity:.45}
+      50%{transform:translateY(-22px) scale(1.08);opacity:.85}
+    }
+
+    .room-hero-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .room-badge{
+      display:inline-block;
+      padding:10px 22px;
+      border:1px solid rgba(217,173,106,.45);
+      color:#f2c27a;
+      border-radius:999px;
+      margin-bottom:22px;
+      letter-spacing:2px;
+      font-family:"Cinzel",serif;
+      background:rgba(7,16,20,.65);
+    }
+
+    .room-detail-hero h1{
+      font-family:"Cinzel",serif;
+      color:#d9ad6a;
+      font-size:clamp(42px,7vw,82px);
+      margin-bottom:15px;
+    }
+
+    .room-detail-hero p{
+      max-width:720px;
+      color:#eee;
+      line-height:1.8;
+    }
+
+    .detail-wrap{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr .9fr;
+      gap:30px;
+      align-items:start;
+    }
+
+    .detail-panel{
+      background:
+        radial-gradient(circle at top left, rgba(242,194,122,.10), transparent 38%),
+        rgba(9,20,24,.96);
+      border:1px solid rgba(217,173,106,.28);
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 20px 45px rgba(0,0,0,.32);
+    }
+
+    .detail-panel h2,
+    .detail-panel h3{
+      color:#d9ad6a;
+      font-family:"Cinzel",serif;
+      margin-bottom:15px;
+    }
+
+    .feature-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:20px;
+    }
+
+    .feature-item{
+      background:#071014;
+      border:1px solid rgba(217,173,106,.18);
+      border-radius:12px;
+      padding:14px;
+      color:#ddd;
+      transition:.3s;
+    }
+
+    .feature-item:hover{
+      border-color:#d9ad6a;
+      transform:translateY(-3px);
+    }
+
+    .feature-item span{
+      color:#f2c27a;
+      margin-right:8px;
+    }
+
+    input,select{
+      width:100%;
+      background:#071014;
+      border:1px solid rgba(217,173,106,.25);
+      border-radius:8px;
+      padding:14px;
+      color:#fff;
+      outline:none;
+      margin-bottom:14px;
+      font-family:"Poppins",sans-serif;
+    }
+
+    input:focus,
+    select:focus{
+      border-color:#d9ad6a;
+      box-shadow:0 0 14px rgba(217,173,106,.18);
+    }
+
+    .gold-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:8px;
+      background:linear-gradient(135deg,#f2c27a,#d9ad6a,#a87633);
+      color:#111;
+      font-family:"Cinzel",serif;
+      font-weight:700;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .gold-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 30px rgba(217,173,106,.25);
+    }
+
+    .message{
+      margin-top:12px;
+      color:#d9ad6a;
+      text-align:center;
+      font-weight:500;
+    }
+
+    .room-gallery{
+      max-width:1200px;
+      margin:35px auto 0;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .room-gallery img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+      border-radius:16px;
+      border:1px solid rgba(217,173,106,.25);
+      transition:.35s;
+    }
+
+    .room-gallery img:hover{
+      transform:translateY(-6px) scale(1.02);
+      border-color:#d9ad6a;
+    }
+
+    .other-rooms{
+      max-width:1200px;
+      margin:55px auto 0;
+    }
+
+    .room-switch-grid{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:14px;
+    }
+
+    .room-switch{
+      background:#091418;
+      border:1px solid rgba(217,173,106,.24);
+      border-radius:14px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .room-switch:hover,
+    .room-switch.active{
+      transform:translateY(-5px);
+      border-color:#d9ad6a;
+      box-shadow:0 15px 32px rgba(217,173,106,.13);
+    }
+
+    .room-switch img{
+      width:100%;
+      height:95px;
+      object-fit:cover;
+    }
+
+    .room-switch div{
+      padding:12px;
+    }
+
+    .room-switch h4{
+      font-family:"Cinzel",serif;
+      color:#d9ad6a;
+      font-size:13px;
+      margin-bottom:4px;
+    }
+
+    .room-switch p{
+      color:#ccc;
+      font-size:12px;
+    }
+
+    .flatpickr-calendar{
+      background:#071014!important;
+      border:1px solid #d9ad6a!important;
+      box-shadow:0 15px 40px rgba(0,0,0,.8);
+    }
+
+    .flatpickr-months,
+    .flatpickr-time{
+      background:#071014!important;
+      color:white!important;
+    }
+
+    .flatpickr-current-month,
+    .flatpickr-weekday{
+      color:#d9ad6a!important;
+    }
+
+    .flatpickr-day{
+      color:white!important;
+    }
+
+    .flatpickr-day:hover,
+    .flatpickr-day.selected{
+      background:#d9ad6a!important;
+      color:black!important;
+      border-color:#d9ad6a!important;
+    }
+
+    footer a{
+      color:#aaa;
+      transition:.3s;
+    }
+
+    footer a:hover{
+      color:#f2c27a;
+    }
+
+    @media(max-width:1000px){
+      .detail-wrap,
+      .feature-list,
+      .room-gallery,
+      .room-switch-grid{
+        grid-template-columns:1fr;
+      }
+
+      .header-buttons{
+        display:none;
+      }
+
+      .room-switch img{
+        height:170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html" class="active">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="header-buttons">
+    <a href="auth.html" class="login-btn">LOGIN</a>
+    <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  </div>
+
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="room-detail-hero" id="roomHero">
+  <div class="room-hero-content">
+    <span class="room-badge">CITADEL ROOMS</span>
+    <h1 id="roomTitle">Deluxe Room</h1>
+    <p id="roomDesc">Premium comfort, elegant design, ensuite bathroom, WiFi, breakfast options, and 24/7 service.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="detail-wrap">
+
+    <div class="detail-panel">
+      <h2>Room Features</h2>
+      <p id="longDesc" style="color:#ccc;line-height:1.8"></p>
+
+      <div class="feature-list" id="featureList"></div>
+    </div>
+
+    <form class="detail-panel" id="detailBookingForm">
+      <h3>Check Availability</h3>
+
+      <input type="text" id="guestName" placeholder="Guest Name" required>
+      <input type="text" id="checkin" placeholder="Select Check In" required>
+      <input type="text" id="checkout" placeholder="Select Check Out" required>
+
+      <select id="guests">
+        <option>1 Guest</option>
+        <option selected>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4 Guests</option>
+      </select>
+
+      <p style="color:#ccc;margin-bottom:15px">
+        Estimated price:
+        <strong style="color:#f2c27a" id="roomPrice">$120 / night</strong>
+      </p>
+
+      <button class="gold-btn" type="submit">CHECK AVAILABILITY & BOOK</button>
+      <p class="message" id="detailMessage"></p>
+    </form>
+
+  </div>
+
+  <div class="room-gallery">
+    <img id="gallery1" src="" alt="Room image 1">
+    <img id="gallery2" src="" alt="Room image 2">
+    <img id="gallery3" src="" alt="Room image 3">
+  </div>
+
+  <div class="other-rooms">
+    <h2 class="section-title">EXPLORE OTHER ROOMS</h2>
+    <div class="room-switch-grid" id="roomSwitchGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="rooms-suites.html">Rooms</a></p>
+      <p><a href="book-now.html">Book Now</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa</a></p>
+    </div>
+
+    <div>
+      <h4>More Links</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty Membership</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+      <p><a href="gallery.html">Gallery</a></p>
+      <p><a href="virtual-tour.html">Virtual Tour</a></p>
+      <p><a href="location.html">Location</a></p>
+      <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+
+
+      <p><a href="tel:+12345678900">📞 +1 234 567 8900</a></p>
+      <p><a href="mailto:info@citadelhotel.com">✉ info@citadelhotel.com</a></p>
+      <p><a href="contact.html">📍 123 Citadel Lane, Metropolis</a></p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  const rooms = {
+    deluxe: {
+      title: "Deluxe Room",
+      room: "Deluxe Room",
+      price: 120,
+      image: "images/ElegantRooms.avif",
+      desc: "Premium comfort, elegant design, ensuite bathroom, WiFi, breakfast options, and 24/7 service.",
+      long: "The Citadel Deluxe Room is designed for guests who want calm comfort, elegant interiors, premium bedding, modern facilities, and a relaxing luxury atmosphere. It is ideal for short stays, couples, and solo travelers who want refined comfort.",
+      gallery: ["images/ElegantRooms.avif", "images/PremiumSuite.avif", "images/GardenViewRoom.avif"],
+      features: ["King size premium bed", "Ensuite luxury bathroom", "High-speed WiFi", "Smart TV and work desk", "Breakfast options", "24/7 room service"]
+    },
+
+    premium: {
+      title: "Premium Suite",
+      room: "Premium Suite",
+      price: 180,
+      image: "images/PremiumSuite.avif",
+      desc: "Spacious suite with refined styling, premium comfort, elegant lounge space, WiFi, breakfast options, and 24/7 service.",
+      long: "The Premium Suite offers more space, refined interiors, a comfortable lounge area, and a premium hotel experience. It is ideal for couples, business guests, and travelers who prefer extra comfort and privacy.",
+      gallery: ["images/PremiumSuite.avif", "images/ElegantRooms.avif", "images/PresidentialSuite.avif"],
+      features: ["Premium bedroom layout", "Private lounge space", "Luxury ensuite bathroom", "High-speed WiFi", "Work desk and smart TV", "Priority concierge support"]
+    },
+
+    family: {
+      title: "Family Room",
+      room: "Family Room",
+      price: 210,
+      image: "images/BusinessSuite.avif",
+      desc: "Comfortable family-focused room with spacious layout, ensuite bathroom, WiFi, breakfast options, and 24/7 service.",
+      long: "The Family Room is arranged for comfort, space, and convenience. It is perfect for parents, children, and small family groups who need a peaceful and practical hotel stay with premium service.",
+      gallery: ["images/BusinessSuite.avif", "images/FamilyRoom.avif", "images/GardenViewRoom.avif"],
+      features: ["Spacious family layout", "Multiple bedding options", "Ensuite bathroom", "Kid-friendly comfort", "Breakfast options", "24/7 guest support"]
+    },
+
+    presidential: {
+      title: "Presidential Suite",
+      room: "Presidential Suite",
+      price: 350,
+      image: "images/PresidentialSuite.avif",
+      desc: "Premium presidential luxury with spacious interiors, exclusive comfort, elegant bathroom, WiFi, breakfast options, and 24/7 service.",
+      long: "The Presidential Suite is Citadel’s most luxurious accommodation. It offers premium interiors, spacious comfort, exclusive privacy, elegant furniture, and personalized service for memorable luxury stays.",
+      gallery: ["images/PresidentialSuite.avif", "images/PremiumSuite.avif", "images/pool.jpg"],
+      features: ["Luxury king bedroom", "Private lounge area", "Premium bathroom amenities", "Exclusive guest service", "City or pool view", "VIP concierge support"]
+    },
+
+    garden: {
+      title: "Garden View Room",
+      room: "Garden View Room",
+      price: 150,
+      image: "images/GardenViewRoom.avif",
+      desc: "Peaceful garden-view room with premium comfort, elegant design, ensuite bathroom, WiFi, breakfast options, and 24/7 service.",
+      long: "The Garden View Room gives guests a calm and refreshing stay with relaxing garden scenery, comfortable interiors, and premium Citadel service. It is perfect for guests who prefer a quiet and nature-inspired room.",
+      gallery: ["images/GardenViewRoom.avif", "images/ElegantRooms.avif", "images/pool.jpg"],
+      features: ["Garden view atmosphere", "Premium bedding", "Ensuite bathroom", "High-speed WiFi", "Breakfast options", "Relaxing quiet setting"]
+    },
+
+    business: {
+      title: "Business Suite",
+      room: "Business Suite",
+      price: 220,
+      image: "images/FamilyRoom.avif",
+      desc: "Business-friendly suite with elegant comfort, workspace, ensuite bathroom, WiFi, breakfast options, and 24/7 service.",
+      long: "The Business Suite is created for professionals and business travelers. It includes a comfortable sleeping area, workspace, premium connectivity, and all essential luxury hotel services for productive stays.",
+      gallery: ["images/FamilyRoom.avif", "images/PremiumSuite.avif", "images/dining.jpg"],
+      features: ["Dedicated work desk", "Fast WiFi connection", "Premium bedding", "Ensuite bathroom", "Coffee and breakfast options", "Business-friendly layout"]
+    }
+  };
+
+  const aliases = {
+    suite: "premium"
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  let selectedKey = params.get("room") || "deluxe";
+  selectedKey = aliases[selectedKey] || selectedKey;
+
+  let selected = rooms[selectedKey] || rooms.deluxe;
+
+  function loadRoom(key) {
+    selectedKey = aliases[key] || key;
+    selected = rooms[selectedKey] || rooms.deluxe;
+
+    document.getElementById("roomHero").style.setProperty("--room-img", `url("${selected.image}")`);
+    document.getElementById("roomTitle").textContent = selected.title;
+    document.getElementById("roomDesc").textContent = selected.desc;
+    document.getElementById("longDesc").textContent = selected.long;
+    document.getElementById("roomPrice").textContent = "$" + selected.price + " / night";
+
+    document.getElementById("gallery1").src = selected.gallery[0];
+    document.getElementById("gallery2").src = selected.gallery[1];
+    document.getElementById("gallery3").src = selected.gallery[2];
+
+    document.getElementById("featureList").innerHTML = selected.features.map(feature => {
+      return `<div class="feature-item"><span>✦</span>${feature}</div>`;
+    }).join("");
+
+    renderRoomSwitches();
+  }
+
+  function renderRoomSwitches() {
+    const grid = document.getElementById("roomSwitchGrid");
+
+    grid.innerHTML = Object.entries(rooms).map(([key, room]) => {
+      return `
+        <div class="room-switch ${key === selectedKey ? "active" : ""}" onclick="changeRoom('${key}')">
+          <img src="${room.image}" alt="${room.title}">
+          <div>
+            <h4>${room.title}</h4>
+            <p>$${room.price} / night</p>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function changeRoom(key) {
+    history.pushState(null, "", "room-detail.html?room=" + key);
+    loadRoom(key);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const checkoutPicker = flatpickr("#checkout", {
+    enableTime: true,
+    dateFormat: "Y-m-d H:i",
+    minDate: "today"
+  });
+
+  flatpickr("#checkin", {
+    enableTime: true,
+    dateFormat: "Y-m-d H:i",
+    minDate: "today",
+    onChange: function(selectedDates, dateStr) {
+      checkoutPicker.set("minDate", dateStr);
+    }
+  });
+
+  document.getElementById("detailBookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("guestName").value.trim();
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+    const guests = document.getElementById("guests").value;
+
+    if (!name || !checkin || !checkout) {
+      document.getElementById("detailMessage").textContent = "Please complete all required fields.";
+      return;
+    }
+
+    if (new Date(checkout) <= new Date(checkin)) {
+      document.getElementById("detailMessage").textContent = "Check-out must be after check-in.";
+      return;
+    }
+
+    const booking = {
+      name,
+      checkin,
+      checkout,
+      guests,
+      room: selected.title,
+      price: selected.price,
+      code: "CTD" + Math.floor(10000 + Math.random() * 90000),
+      status: "pending-payment"
+    };
+
+    localStorage.setItem("citadelPendingBooking", JSON.stringify(booking));
+
+    document.getElementById("detailMessage").textContent = "Available! Redirecting to payment...";
+
+    setTimeout(() => {
+      window.location.href = "payment.html";
+    }, 900);
+  });
+
+  loadRoom(selectedKey);
+</script>
+
+</body>
+</html>

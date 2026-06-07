@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="icon" type="image/png" href="images/logo.png"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Citadel Hotel</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.header-buttons{display:flex;gap:12px;align-items:center}.login-btn{padding:12px 24px;border:1px solid #d9ad6a;border-radius:5px;background:transparent;color:#d9ad6a;font-family:Cinzel,serif;letter-spacing:1px}.login-btn:hover{background:#d9ad6a;color:#111}
+.availability-box{max-width:1050px;margin:25px auto 0;display:none;background:rgba(9,20,24,.97);border:1px solid rgba(217,173,106,.38);border-radius:18px;padding:24px;box-shadow:0 20px 45px rgba(0,0,0,.4)}.availability-box.show{display:block;animation:fadeUp .35s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.availability-top{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(217,173,106,.18);padding-bottom:18px;margin-bottom:18px}.availability-top h3{color:#d9ad6a;font-family:Cinzel,serif;font-size:25px}.available-badge{padding:8px 15px;border-radius:999px;color:#2ecc71;border:1px solid #2ecc71;background:rgba(46,204,113,.12);font-weight:600}
+.availability-details{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.availability-details div{background:#071014;border:1px solid rgba(217,173,106,.18);border-radius:12px;padding:14px}.availability-details span{display:block;color:#d9ad6a;font-size:12px;margin-bottom:5px}.availability-details strong{color:#fff;font-size:14px}
+.flatpickr-calendar{background:#071014!important;border:1px solid #d9ad6a!important;box-shadow:0 15px 40px rgba(0,0,0,.8)}.flatpickr-current-month,.flatpickr-weekday{color:#d9ad6a!important}.flatpickr-day{color:white!important}.flatpickr-day:hover,.flatpickr-day.selected{background:#d9ad6a!important;color:black!important;border-color:#d9ad6a!important}.flatpickr-time,.flatpickr-months{background:#071014!important;color:white!important}
+.experience-card-img{height:260px;object-fit:cover;width:100%}.footer-grid a{color:#aaa;transition:.3s}.footer-grid a:hover{color:#f2c27a}@media(max-width:900px){.availability-details{grid-template-columns:1fr}.header-buttons{display:none}}
+</style></head><body><main class="page"><header class="topbar"><a class="brand" href="index.html">CITADEL</a>
+<nav id="navMenu"><a href="index.html" class="active">Home</a><a href="about.html">About</a><a href="rooms-suites.html">Rooms</a><a href="book-now.html">Book Now</a><a href="restaurant.html">Restaurant</a><a href="spa-wellness.html">Spa</a><a href="events-weddings.html">Events</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+<div class="header-buttons"><a href="auth.html" class="login-btn">LOGIN</a><button class="book-btn" onclick="scrollToBooking()">BOOK NOW</button></div>
+<div class="menu" onclick="toggleMenu()">☰</div></header>
+<section class="hero"><div class="hero-content"><div class="castle">♜</div><h1 class="logo">CITADEL</h1><div class="hotel">HOTEL</div><h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">STAY BEYOND EXTRAORDINARY</h1><p class="tagline">Discover luxury, comfort, fine dining, and unforgettable hospitality at Citadel Hotel.</p></div></section>
+<section class="booking-card" id="booking"><h2 class="section-title">BOOK YOUR STAY</h2><form id="bookingForm"><div class="booking-row">
+<div class="field"><label>GUEST NAME</label><input type="text" id="guestName" placeholder="Your name" required></div>
+<div class="field"><label>CHECK IN</label><input type="text" id="checkin" placeholder="Select Check In" required></div>
+<div class="field"><label>CHECK OUT</label><input type="text" id="checkout" placeholder="Select Check Out" required></div>
+<div class="field"><label>GUESTS</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div>
+<div class="field"><label>ROOM TYPE</label><select id="room"><option>Deluxe Room</option><option>Premium Suite</option><option>Family Room</option><option>Presidential Suite</option></select></div>
+</div><br><button class="gold-btn" type="submit">CHECK AVAILABILITY</button>
+<p id="bookingMessage" class="message"></p></form>
+<div class="availability-box" id="availabilityBox"><div class="availability-top"><div><h3>Room Available</h3>
+    <p style="color:#ccc">Your selected room is available. Continue to secure payment.</p></div><span class="available-badge">Available Now</span></div>
+<div class="availability-details"><div><span>Guest</span><strong id="summaryName">-</strong></div><div><span>Check In</span><strong id="summaryCheckin">-</strong></div><div><span>Check Out</span><strong id="summaryCheckout">-</strong></div><div><span>Guests</span><strong id="summaryGuests">-</strong></div><div><span>Room</span><strong id="summaryRoom">-</strong></div></div>
+<button class="gold-btn" onclick="goToPayment()">PROCEED TO PAYMENT</button></div></section>
+<section class="features"><div class="feature"><div class="icon">
+
+</div><h4>LUXURY</h4><p>Redefined hospitality</p></div><div class="feature"><div class="icon">
+
+</div><h4>PREMIUM</h4><p>Rooms & suites</p></div><div class="feature"><div class="icon">
+    
+</div><h4>24/7</h4><p>Concierge service</p></div>
+<div class="feature"><div class="icon"></div><h4>FREE</h4><p>High-speed WiFi</p></div></section>
+<section class="section"><h2 class="section-title">FEATURED EXPERIENCES</h2><div class="grid">
+<div class="card"><img src="images/ElegantRooms.avif" class="experience-card-img" alt="Elegant Rooms"><div class="card-content"><h3>Elegant Rooms</h3><p>Beautiful rooms with premium bedding, modern comfort, and a relaxing luxury atmosphere.</p><div class="price">From $120 / night</div><button class="outline-btn" onclick="openRoomDetail('deluxe')">View Details</button></div></div>
+<div class="card"><img src="images/dining.jpg" class="experience-card-img" alt="Fine Dining"><div class="card-content"><h3>Fine Dining</h3><p>Enjoy curated dishes, elegant ambience, and world-class culinary service.</p><div class="price">From $180 / night</div><button class="outline-btn" onclick="openRoomDetail('suite')">View Details</button></div></div>
+<div class="card"><img src="images/pool.jpg" class="experience-card-img" alt="Relax & Unwind"><div class="card-content"><h3>Relax & Unwind</h3><p>Peaceful pool views, wellness facilities, and calm spaces for complete relaxation.</p><div class="price">From $350 / night</div><button class="outline-btn" onclick="openRoomDetail('presidential')">View Details</button></div></div>
+</div></section><footer><div class="footer-grid">
+<div><div class="footer-logo">CITADEL</div><p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p></div>
+<div><h4>Quick Links</h4><p><a href="index.html">Home</a></p><p><a href="about.html">About</a></p><p><a href="rooms-suites.html">Rooms</a></p><p><a href="book-now.html">Book Now</a></p><p><a href="restaurant.html">Restaurant</a></p><p><a href="spa-wellness.html">Spa</a></p></div>
+<div><h4>More Links</h4><p><a href="airport-transfer.html">Airport Transfer</a></p><p><a href="loyalty-membership.html">Loyalty Membership</a></p><p><a href="events-weddings.html">Events & Weddings</a></p><p><a href="gallery.html">Gallery</a></p><p><a href="virtual-tour.html">Virtual Tour</a></p><p><a href="location.html">Location</a></p><p><a href="privacy-policy.html">Privacy Policy</a></p></div>
+<div><h4>Contact</h4><p><a href="tel:+12345678900">📞 +1 234 567 8900</a></p><p><a href="mailto:info@citadelhotel.com">✉ info@citadelhotel.com</a></p><p><a href="contact.html">📍 123 Citadel Lane, Metropolis</a></p></div>
+</div><div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div></footer></main><script src="https://cdn.jsdelivr.net/npm/flatpickr"></script><script>
+function toggleMenu(){document.getElementById("navMenu").classList.toggle("active")}function scrollToBooking(){document.getElementById("booking").scrollIntoView({behavior:"smooth"})}function getRoomPrice(room){if(room==="Premium Suite")return 180;if(room==="Family Room")return 210;if(room==="Presidential Suite")return 350;return 120}function goToPayment(){window.location.href="payment.html"}function openRoomDetail(type){window.location.href="room-detail.html?room="+type}
+const checkoutPicker=flatpickr("#checkout",{enableTime:true,dateFormat:"Y-m-d H:i",minDate:"today"});flatpickr("#checkin",{enableTime:true,dateFormat:"Y-m-d H:i",minDate:"today",onChange:function(d,s){checkoutPicker.set("minDate",s)}});
+document.getElementById("bookingForm").addEventListener("submit",function(e){e.preventDefault();const name=guestName.value.trim(),ci=checkin.value,co=checkout.value,g=guests.value,r=room.value,msg=bookingMessage;if(!name||!ci||!co){msg.textContent="Please complete guest name, check-in, and check-out details.";return}if(new Date(co)<=new Date(ci)){msg.textContent="Check-out must be after check-in.";return}const booking={name,checkin:ci,checkout:co,guests:g,room:r,price:getRoomPrice(r),code:"CTD"+Math.floor(10000+Math.random()*90000),status:"pending-payment"};localStorage.setItem("citadelPendingBooking",JSON.stringify(booking));summaryName.textContent=name;summaryCheckin.textContent=ci;summaryCheckout.textContent=co;summaryGuests.textContent=g;summaryRoom.textContent=r;availabilityBox.classList.add("show");msg.textContent="Available! Please continue to payment.";availabilityBox.scrollIntoView({behavior:"smooth",block:"center"})});
+</script></body></html>

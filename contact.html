@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+   
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Citadel Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .contact-hero-note{
+      max-width:760px;
+      margin:18px auto 0;
+      color:#ddd;
+      line-height:1.8;
+    }
+
+    .contact-wrap{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    .contact-card,
+    .info-card,
+    .mini-contact-card,
+    .map-card{
+      background:
+        radial-gradient(circle at top left, rgba(242,194,122,.12), transparent 38%),
+        rgba(9,20,24,.96);
+      border:1px solid rgba(217,173,106,.30);
+      border-radius:20px;
+      padding:28px;
+      box-shadow:0 25px 55px rgba(0,0,0,.35);
+    }
+
+    .contact-card h2,
+    .info-card h2,
+    .map-card h2{
+      font-family:"Cinzel",serif;
+      color:#d9ad6a;
+      margin-bottom:18px;
+    }
+
+    .contact-card input,
+    .contact-card select,
+    .contact-card textarea{
+      width:100%;
+      background:#071014;
+      border:1px solid rgba(217,173,106,.25);
+      border-radius:10px;
+      padding:15px;
+      color:#fff;
+      outline:none;
+      margin-bottom:15px;
+      font-family:"Poppins",sans-serif;
+    }
+
+    .contact-card textarea{
+      min-height:155px;
+      resize:none;
+    }
+
+    .contact-card input:focus,
+    .contact-card select:focus,
+    .contact-card textarea:focus{
+      border-color:#d9ad6a;
+      box-shadow:0 0 16px rgba(217,173,106,.18);
+    }
+
+    .form-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .gold-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,#f2c27a,#d9ad6a,#a87633);
+      color:#111;
+      font-family:"Cinzel",serif;
+      font-weight:700;
+      letter-spacing:1px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .gold-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 32px rgba(217,173,106,.28);
+    }
+
+    .message{
+      margin-top:15px;
+      text-align:center;
+      color:#d9ad6a;
+      font-weight:500;
+    }
+
+    .info-list{
+      display:grid;
+      gap:16px;
+    }
+
+    .info-item{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      background:#071014;
+      border:1px solid rgba(217,173,106,.18);
+      border-radius:15px;
+      padding:16px;
+    }
+
+    .info-icon{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:rgba(217,173,106,.12);
+      border:1px solid rgba(217,173,106,.35);
+      color:#f2c27a;
+      font-size:22px;
+      flex-shrink:0;
+    }
+
+    .info-item h3{
+      font-family:"Cinzel",serif;
+      color:#d9ad6a;
+      font-size:17px;
+      margin-bottom:4px;
+    }
+
+    .info-item p{
+      color:#ccc;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .quick-contact{
+      max-width:1200px;
+      margin:35px auto 0;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .mini-contact-card{
+      text-align:center;
+      transition:.3s;
+    }
+
+    .mini-contact-card:hover{
+      transform:translateY(-6px);
+      border-color:#d9ad6a;
+    }
+
+    .mini-contact-card .big-icon{
+      font-size:34px;
+      color:#f2c27a;
+      margin-bottom:10px;
+    }
+
+    .mini-contact-card h3{
+      font-family:"Cinzel",serif;
+      color:#d9ad6a;
+      margin-bottom:7px;
+      font-size:18px;
+    }
+
+    .mini-contact-card p{
+      color:#ccc;
+      font-size:14px;
+    }
+
+    .map-section{
+      max-width:1200px;
+      margin:35px auto 0;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+    }
+
+    .map-placeholder{
+      min-height:320px;
+      border-radius:18px;
+      border:1px solid rgba(217,173,106,.30);
+      background:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.68)),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1100&q=80") center/cover;
+      display:flex;
+      align-items:end;
+      padding:25px;
+      color:#fff;
+    }
+
+    .map-placeholder h3{
+      font-family:"Cinzel",serif;
+      color:#f2c27a;
+      font-size:26px;
+      margin-bottom:5px;
+    }
+
+    .faq-box{
+      display:grid;
+      gap:12px;
+    }
+
+    .faq-item{
+      background:#071014;
+      border:1px solid rgba(217,173,106,.18);
+      border-radius:12px;
+      padding:15px;
+      cursor:pointer;
+    }
+
+    .faq-item h4{
+      color:#d9ad6a;
+      font-family:"Cinzel",serif;
+      margin-bottom:6px;
+    }
+
+    .faq-item p{
+      color:#ccc;
+      display:none;
+      font-size:14px;
+    }
+
+    .faq-item.active p{
+      display:block;
+    }
+
+    .floating-contact{
+      position:fixed;
+      right:24px;
+      bottom:24px;
+      z-index:1200;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .float-btn{
+      border:none;
+      border-radius:999px;
+      padding:13px 18px;
+      background:linear-gradient(135deg,#f2c27a,#a87633);
+      color:#111;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 14px 34px rgba(0,0,0,.45);
+    }
+
+    @media(max-width:900px){
+      .contact-wrap,
+      .map-section,
+      .quick-contact,
+      .form-row{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">
+      CONTACT US
+    </h1>
+    <p class="tagline">Reach Citadel Hotel for reservations, support, and special requests.</p>
+    <p class="contact-hero-note">
+      Our guest relations team is available 24/7 to assist with room bookings, airport transfers,
+      events, dining, spa reservations, and personalized luxury experiences.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="contact-wrap">
+
+    <form class="contact-card" id="contactForm">
+      <h2>Send A Message</h2>
+
+      <div class="form-row">
+        <input id="name" type="text" placeholder="Your Name" required>
+        <input id="email" type="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="form-row">
+        <input id="phone" type="tel" placeholder="Phone Number">
+        <select id="subject" required>
+          <option value="">Select Inquiry Type</option>
+          <option>Room Reservation</option>
+          <option>Event / Wedding Inquiry</option>
+          <option>Spa & Wellness</option>
+          <option>Restaurant Reservation</option>
+          <option>Airport Transfer</option>
+          <option>General Support</option>
+        </select>
+      </div>
+
+      <textarea id="message" placeholder="Write your message..." required></textarea>
+
+      <button class="gold-btn" type="submit">SEND MESSAGE</button>
+      <p id="contactMessage" class="message"></p>
+    </form>
+
+    <div class="info-card">
+      <h2>Citadel Hotel</h2>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <h3>Reservations</h3>
+            <p>+1 234 567 8900<br>Available 24 hours</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div>
+            <h3>Email Support</h3>
+            <p>info@citadelhotel.com<br>reservations@citadelhotel.com</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <h3>Hotel Address</h3>
+            <p>123 Citadel Lane, Metropolis<br>Luxury District, City Centre</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕒</div>
+          <div>
+            <h3>Opening Hours</h3>
+            <p>Front Desk: 24/7<br>Restaurant: 6.30 AM - 11.00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quick-contact">
+    <div class="mini-contact-card">
+      <div class="big-icon">🛏</div>
+      <h3>Rooms</h3>
+      <p>Ask about room availability and luxury suites.</p>
+    </div>
+
+    <div class="mini-contact-card">
+      <div class="big-icon">💍</div>
+      <h3>Weddings</h3>
+      <p>Plan weddings, banquets, and private events.</p>
+    </div>
+
+    <div class="mini-contact-card">
+      <div class="big-icon">🚘</div>
+      <h3>Transfers</h3>
+      <p>Request airport pickup and drop-off support.</p>
+    </div>
+
+    <div class="mini-contact-card">
+      <div class="big-icon">💬</div>
+      <h3>Live Help</h3>
+      <p>Use quick support for urgent guest requests.</p>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <div class="map-placeholder">
+      <div>
+        <h3>Find Citadel</h3>
+        <p>123 Citadel Lane, Metropolis</p>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-box">
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Can I request early check-in?</h4>
+          <p>Yes. Early check-in is subject to room availability and can be requested through My Account or by contacting reception.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Do you provide airport transfer?</h4>
+          <p>Yes. Citadel provides luxury airport pickup and drop-off services with advance booking.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>Can I book events or weddings?</h4>
+          <p>Yes. Our events team can help with weddings, banquets, conferences, and private celebrations.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <h4>How fast will you reply?</h4>
+          <p>Most messages are answered within a few hours. Urgent guest requests can be handled through phone support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floating-contact">
+  <button class="float-btn" onclick="callHotel()">📞 Call Hotel</button>
+  <button class="float-btn" onclick="scrollToContact()">✉ Message</button>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="rooms-suites.html">Rooms</a></p>
+      <p><a href="book-now.html">Book Now</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa</a></p>
+    </div>
+
+    <div>
+      <h4>More Links</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty Membership</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+      <p><a href="gallery.html">Gallery</a></p>
+      <p><a href="virtual-tour.html">Virtual Tour</a></p>
+      <p><a href="location.html">Location</a></p>
+      <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+
+
+      <p>📞 +1 234 567 8900</p>
+      <p>✉ info@citadelhotel.com</p>
+      <p>📍 123 Citadel Lane, Metropolis</p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  function scrollToContact() {
+    document.getElementById("contactForm").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function callHotel() {
+    window.location.href = "tel:+12345678900";
+  }
+
+  function toggleFAQ(item) {
+    item.classList.toggle("active");
+  }
+
+  document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+    const contactMessage = document.getElementById("contactMessage");
+
+    if (!name || !email || !subject || !message) {
+      contactMessage.textContent = "Please complete all required fields.";
+      return;
+    }
+
+    const inquiries = JSON.parse(localStorage.getItem("citadelContactMessages")) || [];
+
+    inquiries.push({
+      name,
+      email,
+      phone,
+      subject,
+      message,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("citadelContactMessages", JSON.stringify(inquiries));
+
+    contactMessage.textContent =
+      "Thank you, " + name + ". Your " + subject + " message has been received.";
+
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

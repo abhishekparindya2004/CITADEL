@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel | Citadel Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020406;font-family:Poppins,sans-serif}.admin-wrapper{min-height:100vh;color:#f5f1e8;background:radial-gradient(circle at top left,rgba(217,173,106,.12),transparent 35%),#020406}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:25px}.login-card,.card{background:rgba(9,20,24,.96);border:1px solid rgba(217,173,106,.3);border-radius:18px;padding:28px;box-shadow:0 20px 45px rgba(0,0,0,.35)}.login-card{max-width:460px;width:100%;text-align:center;padding:42px}.login-card h2,.title,.card h3{font-family:Cinzel,serif;color:#d9ad6a}.login-card h2{font-size:34px;margin:0 0 8px}.login-card p{color:#aaa;margin:0 0 24px}
+input,select,textarea{width:100%;padding:12px;margin-bottom:12px;background:#071014;border:1px solid rgba(217,173,106,.25);border-radius:8px;color:white;outline:none;font-family:Poppins,sans-serif}input:focus,select:focus,textarea:focus{border-color:#d9ad6a;box-shadow:0 0 12px rgba(217,173,106,.18)}textarea{resize:none;min-height:90px}
+.gold,.btn{padding:11px 15px;border-radius:8px;cursor:pointer;border:1px solid rgba(217,173,106,.45);font-family:Poppins,sans-serif}.gold{width:100%;border:none;background:linear-gradient(135deg,#f2c27a,#d9ad6a,#a87633);color:#111;font-family:Cinzel,serif;font-weight:700}.btn{background:rgba(217,173,106,.12);color:#d9ad6a}.btn:hover{background:#d9ad6a;color:#111}.danger{color:#ff6b7a;border-color:#dc3545}.danger:hover{background:#dc3545;color:white}
+.msg{min-height:18px;margin-top:12px;color:#d9ad6a;font-size:13px}.dashboard{display:none}.dashboard.active{display:block}.top{position:sticky;top:0;z-index:10;background:rgba(3,7,8,.96);border-bottom:1px solid rgba(217,173,106,.25);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.top h1{font-family:Cinzel,serif;color:#d9ad6a;margin:0;font-size:28px}.top-actions{display:flex;gap:10px;flex-wrap:wrap}.search{width:280px;margin:0}
+.nav{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:16px 28px;background:#030708;border-bottom:1px solid rgba(217,173,106,.15)}.nav button{padding:11px;border-radius:999px;border:1px solid rgba(217,173,106,.3);background:transparent;color:#d9ad6a;cursor:pointer;font-family:Cinzel,serif;font-size:12px}.nav button.active,.nav button:hover{background:#d9ad6a;color:#111}
+.content{max-width:1450px;margin:auto;padding:28px}.section{display:none}.section.active{display:block}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin:20px 0}.stat{background:#071014;border:1px solid rgba(217,173,106,.18);border-radius:14px;padding:20px;text-align:center}.stat strong{display:block;font-family:Cinzel,serif;color:#f2c27a;font-size:30px}.stat span{font-size:13px;color:#aaa}
+.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;color:#ddd;font-size:13px;min-width:780px}.table th{background:#071014;color:#d9ad6a;font-family:Cinzel,serif}.table th,.table td{border:1px solid rgba(217,173,106,.15);padding:11px;text-align:left;vertical-align:top}.table tr:hover{background:rgba(217,173,106,.07)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}.notice{display:none;margin-bottom:15px;padding:13px;border-radius:10px;border:1px solid #2ecc71;color:#2ecc71;background:rgba(46,204,113,.1)}.pill{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid #d9ad6a;color:#d9ad6a;background:rgba(217,173,106,.1);font-size:12px}.ok{border-color:#2ecc71;color:#2ecc71}.bad{border-color:#dc3545;color:#ff6b7a}.warn{border-color:#f39c12;color:#f39c12}.mini{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:1050px){.nav{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:650px){.nav,.stats{grid-template-columns:1fr}.search{width:100%}.content{padding:18px}.top{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<div class="admin-wrapper">
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <h2>CITADEL ADMIN</h2>
+      <p>Hotel Management Panel</p>
+      <form id="loginForm">
+        <input id="username" placeholder="Username: admin" required>
+        <input id="password" type="password" placeholder="Password: admin123" required>
+        <button class="gold">LOGIN</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="dashboard" id="dashboard">
+    <div class="top">
+      <h1>CITADEL ADMIN PANEL</h1>
+      <div class="top-actions">
+        <input class="search" id="search" placeholder="Search all data..." oninput="loadData()">
+        <button class="btn" onclick="exportData()">Export</button>
+        <button class="btn" onclick="seedDemo()">Demo Data</button>
+        <button class="btn danger" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="active" onclick="tab('home',this)">Dashboard</button>
+      <button onclick="tab('payments',this)">Payments</button>
+      <button onclick="tab('customers',this)">Customers</button>
+      <button onclick="tab('rooms',this)">Room Pricing</button>
+      <button onclick="tab('bookings',this)">Bookings</button>
+      <button onclick="tab('messages',this)">Messages</button>
+      <button onclick="tab('chats',this)">AI Chats</button>
+    </div>
+
+    <div class="content">
+      <div class="notice" id="notice"></div>
+
+      <section class="section active" id="home">
+        <h2 class="title">Admin Dashboard</h2>
+        <div class="stats">
+          <div class="stat"><strong id="sCustomers">0</strong><span>Customers</span></div>
+          <div class="stat"><strong id="sBookings">0</strong><span>Bookings</span></div>
+          <div class="stat"><strong id="sRevenue">$0</strong><span>Revenue</span></div>
+          <div class="stat"><strong id="sPayments">0</strong><span>Payments</span></div>
+          <div class="stat"><strong id="sChats">0</strong><span>Chats</span></div>
+        </div>
+        <div class="card"><h3>Recent Bookings</h3><div class="table-wrap"><table class="table"><thead><tr><th>Ref</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+        <div class="card"><h3>Backup / Restore</h3><p style="color:#aaa">Export/import browser localStorage data for this demo admin panel.</p><button class="btn" onclick="exportData()">Export JSON</button> <input type="file" accept="application/json" onchange="importData(event)" style="max-width:300px"> <button class="btn danger" onclick="clearData()">Clear Demo Data</button></div>
+      </section>
+
+      <section class="section" id="payments">
+        <h2 class="title">Payments</h2>
+        <div class="card"><h3>Record Payment</h3><div class="grid2"><input id="payCustomer" placeholder="Customer name"><input id="payAmount" type="number" min="1" placeholder="Amount"><select id="payMethod"><option>Credit Card</option><option>Debit Card</option><option>PayPal</option><option>Bank Transfer</option><option>Pay at Hotel</option></select><select id="payStatus"><option>Completed</option><option>Pending</option><option>Failed</option></select><input class="full" id="payRef" placeholder="Booking reference"></div><button class="gold" onclick="recordPayment()">Record Payment</button></div>
+        <div class="card"><h3>Payment History</h3><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Booking</th><th>Date</th><th>Action</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="customers">
+        <h2 class="title">Customers</h2>
+        <div class="card"><h3>Customer Details</h3><div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Spent</th><th>Last Activity</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="rooms">
+        <h2 class="title">Room Pricing</h2>
+        <div class="card"><h3>Update Prices</h3><div class="table-wrap"><table class="table"><thead><tr><th>Room</th><th>Current</th><th>New Price</th><th>Action</th></tr></thead><tbody id="roomRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="bookings">
+        <h2 class="title">Bookings</h2>
+        <div class="card"><h3>Send Booking Notification</h3><select id="bookingSelect"><option value="">-- Select booking --</option></select><textarea id="notifyText" placeholder="Message"></textarea><button class="gold" onclick="sendNotification()">Send Notification</button></div>
+        <div class="card"><h3>All Bookings</h3><div class="table-wrap"><table class="table"><thead><tr><th>Ref</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="messages">
+        <h2 class="title">Messages</h2>
+        <div class="card"><h3>Contact Inquiries</h3><div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody id="messageRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="chats">
+        <h2 class="title">AI Chats</h2>
+        <div class="card"><h3>Chat Records</h3><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Customer</th><th>Messages</th><th>Date</th><th>Duration</th><th>Status</th><th>Action</th></tr></thead><tbody id="chatRows"></tbody></table></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const USER="admin", PASS="admin123";
+const defaultRooms={"Deluxe Room":120,"Premium Suite":180,"Family Room":210,"Presidential Suite":350,"Garden View Room":150,"Business Suite":220};
+
+function parse(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function adminData(){let d=parse("citadelAdminData",{});d.payments=d.payments||[];d.notifications=d.notifications||[];d.roomPrices={...defaultRooms,...(d.roomPrices||{})};return d}
+function putAdmin(d){save("citadelAdminData",d)}
+function bookings(){return parse("citadelBookings",[])}
+function users(){let u=parse("citadelUsers",[]), one=parse("citadelUser",null); if(one && !u.some(x=>x.email===one.email)) u.push(one); return u}
+function chats(){return parse("citadelChats",[])}
+function contacts(){return parse("citadelContactMessages",[])}
+function q(){return (document.getElementById("search").value||"").toLowerCase()}
+function match(o){return !q() || JSON.stringify(o).toLowerCase().includes(q())}
+function pill(s){s=String(s||"confirmed");let c=s.toLowerCase().includes("fail")||s.toLowerCase().includes("cancel")?"bad":s.toLowerCase().includes("pending")?"warn":"ok";return `<span class="pill ${c}">${s}</span>`}
+function notice(t,bad=false){let n=noticeEl();n.textContent=t;n.style.display="block";n.style.color=bad?"#ff6b7a":"#2ecc71";n.style.borderColor=bad?"#dc3545":"#2ecc71";setTimeout(()=>n.style.display="none",2500)}
+function noticeEl(){return document.getElementById("notice")}
+
+loginForm.addEventListener("submit",e=>{e.preventDefault(); if(username.value.trim()===USER && password.value===PASS){localStorage.setItem("citadelAdminLoggedIn","true");showDash()}else{loginMsg.textContent="Invalid username or password";loginMsg.style.color="#dc3545"}});
+function showDash(){loginWrap.style.display="none";dashboard.classList.add("active");loadData()}
+function logout(){
+    localStorage.removeItem("citadelAdminLoggedIn");
+    loginForm.reset();
+
+    // Redirect to home page
+    window.location.href = "index.html";
+}
+function tab(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");loadData()}
+
+function customersList(){let map={};users().forEach(u=>{let k=(u.email||u.name||"guest").toLowerCase();map[k]={name:u.name||"Guest",email:u.email||"-",phone:u.phone||"-",bookings:0,spent:0,last:"-"}});bookings().forEach(b=>{let k=(b.email||b.name||"guest").toLowerCase();if(!map[k])map[k]={name:b.name||"Guest",email:b.email||"-",phone:b.phone||"-",bookings:0,spent:0,last:b.checkin||"-"};map[k].bookings++;map[k].spent+=Number(b.price||0);map[k].last=b.checkin||map[k].last});return Object.values(map)}
+function loadData(){let b=bookings(), d=adminData(), p=d.payments, c=chats(), m=contacts();let rev=p.filter(x=>x.status==="Completed").reduce((a,x)=>a+Number(x.amount||0),0)||b.filter(x=>x.status!=="cancelled").reduce((a,x)=>a+Number(x.price||0),0);sCustomers.textContent=customersList().length;sBookings.textContent=b.length;sRevenue.textContent="$"+rev.toFixed(2);sPayments.textContent=p.length;sChats.textContent=c.length;renderRecent(b);renderPayments(p);renderCustomers();renderRooms(d.roomPrices);renderBookings(b);renderMessages(m);renderChats(c)}
+function empty(row,cols,msg){row.innerHTML=`<tr><td colspan="${cols}">${msg}</td></tr>`}
+function renderRecent(b){let r=b.filter(match).slice(-5).reverse();if(!r.length)return empty(recentRows,6,"No recent bookings.");recentRows.innerHTML=r.map(x=>`<tr><td>${x.code||"-"}</td><td>${x.name||"-"}</td><td>${x.room||"-"}</td><td>${x.checkin||"-"}</td><td>${x.checkout||"-"}</td><td>${pill(x.status)}</td></tr>`).join("")}
+function renderPayments(p){let r=p.filter(match);if(!r.length)return empty(paymentRows,8,"No payments found.");paymentRows.innerHTML=r.map(x=>`<tr><td>${x.id}</td><td>${x.customer}</td><td>$${Number(x.amount).toFixed(2)}</td><td>${x.method}</td><td>${pill(x.status)}</td><td>${x.bookingRef||"-"}</td><td>${x.date}</td><td><button class="btn danger" onclick="deletePayment('${x.id}')">Delete</button></td></tr>`).join("")}
+function renderCustomers(){let r=customersList().filter(match);if(!r.length)return empty(customerRows,6,"No customers found.");customerRows.innerHTML=r.map(x=>`<tr><td>${x.name}</td><td>${x.email}</td><td>${x.phone}</td><td>${x.bookings}</td><td>$${x.spent.toFixed(2)}</td><td>${x.last}</td></tr>`).join("")}
+function renderRooms(r){roomRows.innerHTML=Object.entries(r).map(([name,price])=>{let id=name.replace(/\W/g,"_");return `<tr><td>${name}</td><td>$${price}</td><td><input id="price_${id}" type="number" min="1" value="${price}" style="max-width:120px"></td><td><button class="btn" onclick="updatePrice('${name}','price_${id}')">Update</button></td></tr>`}).join("")}
+function renderBookings(b){bookingSelect.innerHTML='<option value="">-- Select booking --</option>'+b.map(x=>`<option value="${x.code}">${x.code} - ${x.name}</option>`).join("");let r=b.filter(match);if(!r.length)return empty(bookingRows,9,"No bookings found.");bookingRows.innerHTML=r.map(x=>`<tr><td>${x.code||"-"}</td><td>${x.name||"-"}</td><td>${x.room||"-"}</td><td>${x.checkin||"-"}</td><td>${x.checkout||"-"}</td><td>${x.guests||"-"}</td><td>$${Number(x.price||0).toFixed(2)}</td><td>${pill(x.status)}</td><td><div class="mini"><button class="btn" onclick="setBooking('${x.code}','confirmed')">Confirm</button><button class="btn danger" onclick="setBooking('${x.code}','cancelled')">Cancel</button></div></td></tr>`).join("")}
+function renderMessages(m){let r=m.filter(match);if(!r.length)return empty(messageRows,7,"No contact messages.");messageRows.innerHTML=r.map((x,i)=>`<tr><td>${x.name||"-"}</td><td>${x.email||"-"}</td><td>${x.phone||"-"}</td><td>${x.subject||"-"}</td><td>${x.message||"-"}</td><td>${x.date||"-"}</td><td><button class="btn danger" onclick="delMessage(${i})">Delete</button></td></tr>`).join("")}
+function renderChats(c){let r=c.filter(match);if(!r.length)return empty(chatRows,7,"No chats found.");chatRows.innerHTML=r.map((x,i)=>`<tr><td>CHAT${String(i+1).padStart(5,"0")}</td><td>${x.customer||"Customer"}</td><td>${Array.isArray(x)?x.length:(x.messages?x.messages.length:0)}</td><td>${x.date||new Date().toLocaleDateString()}</td><td>${x.duration||"5 min"}</td><td>${pill(x.status||"Completed")}</td><td><button class="btn danger" onclick="delChat(${i})">Delete</button></td></tr>`).join("")}
+
+function recordPayment(){if(!payCustomer.value.trim()||Number(payAmount.value)<=0)return notice("Enter valid customer and amount.",true);let d=adminData();d.payments.push({id:"PAY"+Date.now(),customer:payCustomer.value.trim(),amount:Number(payAmount.value),method:payMethod.value,status:payStatus.value,bookingRef:payRef.value.trim(),date:new Date().toLocaleString()});putAdmin(d);payCustomer.value=payAmount.value=payRef.value="";notice("Payment recorded.");loadData()}
+function deletePayment(id){if(!confirm("Delete payment?"))return;let d=adminData();d.payments=d.payments.filter(x=>x.id!==id);putAdmin(d);notice("Payment deleted.");loadData()}
+function updatePrice(name,id){let v=Number(document.getElementById(id).value);if(v<=0)return notice("Invalid price.",true);let d=adminData();d.roomPrices[name]=v;putAdmin(d);notice(name+" price updated.");loadData()}
+function sendNotification(){if(!bookingSelect.value||!notifyText.value.trim())return notice("Select booking and enter message.",true);let d=adminData();d.notifications.push({bookingRef:bookingSelect.value,message:notifyText.value.trim(),sent:new Date().toLocaleString(),status:"Sent"});putAdmin(d);let n=parse("citadelCustomerNotifications",[]);n.push({bookingRef:bookingSelect.value,message:notifyText.value.trim(),sent:new Date().toLocaleString(),status:"Unread"});save("citadelCustomerNotifications",n);notifyText.value="";bookingSelect.value="";notice("Notification sent.")}
+function setBooking(code,status){let b=bookings().map(x=>x.code===code?{...x,status}:x);save("citadelBookings",b);notice("Booking updated.");loadData()}
+function delMessage(i){if(!confirm("Delete message?"))return;let m=contacts();m.splice(i,1);save("citadelContactMessages",m);loadData()}
+function delChat(i){if(!confirm("Delete chat?"))return;let c=chats();c.splice(i,1);save("citadelChats",c);loadData()}
+function exportData(){let data={citadelBookings:bookings(),citadelUser:parse("citadelUser",null),citadelUsers:parse("citadelUsers",[]),citadelAdminData:adminData(),citadelContactMessages:contacts(),citadelChats:chats(),exportedAt:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="citadel-admin-backup.json";a.click()}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{try{let d=JSON.parse(ev.target.result);Object.entries(d).forEach(([k,v])=>{if(k.startsWith("citadel"))save(k,v)});notice("Data imported.");loadData()}catch{notice("Invalid JSON file.",true)}};r.readAsText(f)}
+function seedDemo(){save("citadelBookings",[{code:"CTD24851",name:"Abhishek",email:"abhishek@example.com",phone:"+94 76 224 2905",room:"Deluxe Room",checkin:"2026-07-10",checkout:"2026-07-12",guests:"2 Guests",price:120,status:"confirmed"},{code:"CTD90716",name:"Nethmi",email:"nethmi@example.com",phone:"+94 77 000 1111",room:"Premium Suite",checkin:"2026-08-05",checkout:"2026-08-07",guests:"2 Guests",price:180,status:"pending"}]);let d=adminData();d.payments=[{id:"PAY10001",customer:"Abhishek",amount:120,method:"Credit Card",status:"Completed",bookingRef:"CTD24851",date:new Date().toLocaleString()}];putAdmin(d);save("citadelContactMessages",[{name:"Kasun",email:"kasun@example.com",phone:"+94 71 111 2222",subject:"Room Reservation",message:"I want to know about suite availability.",date:new Date().toLocaleString()}]);save("citadelChats",[{customer:"Abhishek",messages:["Hi","Need booking help","Sure"],date:new Date().toLocaleDateString(),duration:"4 min",status:"Completed"}]);notice("Demo data added.");loadData()}
+function clearData(){if(!confirm("Clear all Citadel demo data?"))return;["citadelBookings","citadelUsers","citadelUser","citadelAdminData","citadelContactMessages","citadelChats","citadelCustomerNotifications"].forEach(k=>localStorage.removeItem(k));init();notice("Data cleared.");loadData()}
+function init(){let d=adminData();putAdmin(d)}
+document.addEventListener("DOMContentLoaded",()=>{init();if(localStorage.getItem("citadelAdminLoggedIn")==="true")showDash()});
+</script>
+</body>
+</html>

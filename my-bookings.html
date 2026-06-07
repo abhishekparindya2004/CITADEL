@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+   
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings | Citadel Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .dashboard-wrap {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .guest-panel {
+      background: rgba(9, 20, 24, .96);
+      border: 1px solid rgba(217,173,106,.35);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .guest-panel h2 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      margin-bottom: 5px;
+    }
+
+    .guest-panel p {
+      color: #ccc;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dash-btn {
+      padding: 12px 18px;
+      border-radius: 7px;
+      border: 1px solid rgba(217,173,106,.4);
+      background: transparent;
+      color: #d9ad6a;
+      cursor: pointer;
+      font-family: "Cinzel", serif;
+      transition: .3s;
+    }
+
+    .dash-btn:hover {
+      background: #d9ad6a;
+      color: #111;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: #091418;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      color: #d9ad6a;
+      font-family: "Cinzel", serif;
+      font-size: 26px;
+    }
+
+    .stat-card p {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .booking-tools {
+      background: #091418;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 25px;
+      display: grid;
+      grid-template-columns: 1fr 220px 180px;
+      gap: 15px;
+    }
+
+    .booking-tools input,
+    .booking-tools select {
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 8px;
+      padding: 13px;
+      color: white;
+    }
+
+    .bookings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .booking-card {
+      background: rgba(9, 20, 24, .96);
+      border: 1px solid rgba(217,173,106,.3);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.35);
+    }
+
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(217,173,106,.2);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+
+    .booking-top h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      font-size: 24px;
+    }
+
+    .status {
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .confirmed {
+      background: rgba(46, 204, 113, .15);
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+    }
+
+    .cancelled {
+      background: rgba(231, 76, 60, .15);
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+
+    .booking-details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .detail-box {
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.18);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .detail-box span {
+      display: block;
+      color: #d9ad6a;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .detail-box strong {
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .booking-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cancel-btn {
+      border-color: rgba(231,76,60,.6);
+      color: #e74c3c;
+    }
+
+    .cancel-btn:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 50px 20px;
+      background: #091418;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 18px;
+    }
+
+    .empty-box h3 {
+      color: #d9ad6a;
+      font-family: "Cinzel", serif;
+      margin-bottom: 10px;
+    }
+
+    .hotel-services {
+      margin-top: 45px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: #091418;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #d9ad6a;
+    }
+
+    .service-card h4 {
+      color: #d9ad6a;
+      font-family: "Cinzel", serif;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    @media(max-width: 900px) {
+      .stats-grid,
+      .booking-details,
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .booking-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .stats-grid,
+      .booking-details,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="my-bookings.html" class="active">My Bookings</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">
+      MY BOOKINGS
+    </h1>
+    <p class="tagline">Manage your reservations, view booking details, print invoices, and request hotel services.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="dashboard-wrap">
+
+    <div class="guest-panel">
+      <div>
+        <h2 id="guestName">Welcome, Guest</h2>
+        <p>Manage your Citadel Hotel reservations from this dashboard.</p>
+      </div>
+
+      <div class="dashboard-actions">
+        <button class="dash-btn" onclick="location.href='book-now.html'">New Booking</button>
+        <button class="dash-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 id="totalBookings">0</h3>
+        <p>Total Bookings</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="activeBookings">0</h3>
+        <p>Active Bookings</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="cancelledBookings">0</h3>
+        <p>Cancelled</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="loyaltyPoints">0</h3>
+        <p>Loyalty Points</p>
+      </div>
+    </div>
+
+    <div class="booking-tools">
+      <input type="text" id="searchBooking" placeholder="Search by room, name, or reference..." oninput="renderBookings()">
+
+      <select id="statusFilter" onchange="renderBookings()">
+        <option value="all">All Bookings</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+
+      <button class="dash-btn" onclick="clearCancelled()">Clear Cancelled</button>
+    </div>
+
+    <div id="bookingsList" class="bookings-grid"></div>
+
+    <div class="hotel-services">
+      <h2 class="section-title">Guest Services</h2>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <h4>Airport Transfer</h4>
+          <p>Request a luxury pickup or drop-off service.</p>
+          <a class="dash-btn" href="airport-transfer.html">Request</a>
+        </div>
+
+        <div class="service-card">
+          <h4>Spa Booking</h4>
+          <p>Reserve massage, sauna, and wellness packages.</p>
+          <a class="dash-btn" href="spa-wellness.html">Book Spa</a>
+        </div>
+
+        <div class="service-card">
+          <h4>Restaurant Table</h4>
+          <p>Reserve a table at the Citadel fine dining restaurant.</p>
+          <a class="dash-btn" href="restaurant.html">Reserve</a>
+        </div>
+
+        <div class="service-card">
+          <h4>Live Chat</h4>
+          <p>Contact our hotel support team anytime.</p>
+          <a class="dash-btn" href="live-chat.html">Chat Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="rooms-suites.html">Rooms</a></p>
+      <p><a href="book-now.html">Book Now</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa</a></p>
+    </div>
+
+    <div>
+      <h4>More Links</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty Membership</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+      <p><a href="gallery.html">Gallery</a></p>
+      <p><a href="virtual-tour.html">Virtual Tour</a></p>
+      <p><a href="location.html">Location</a></p>
+      <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+
+
+      <p>📞 +1 234 567 8900</p>
+      <p>✉ info@citadelhotel.com</p>
+      <p>📍 123 Citadel Lane, Metropolis</p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  function getBookings() {
+    return JSON.parse(localStorage.getItem("citadelBookings")) || [];
+  }
+
+  function saveBookings(bookings) {
+    localStorage.setItem("citadelBookings", JSON.stringify(bookings));
+  }
+
+  function getUser() {
+    return JSON.parse(localStorage.getItem("citadelUser")) || null;
+  }
+
+  function checkLogin() {
+    const loggedIn = localStorage.getItem("citadelLoggedIn");
+
+    if (loggedIn !== "true") {
+      alert("Please sign in to view your bookings.");
+      window.location.href = "account.html";
+    }
+  }
+
+  function loadGuestName() {
+    const user = getUser();
+    if (user && user.name) {
+      document.getElementById("guestName").textContent = "Welcome, " + user.name;
+    }
+  }
+
+  function renderStats(bookings) {
+    const active = bookings.filter(b => b.status !== "cancelled").length;
+    const cancelled = bookings.filter(b => b.status === "cancelled").length;
+
+    document.getElementById("totalBookings").textContent = bookings.length;
+    document.getElementById("activeBookings").textContent = active;
+    document.getElementById("cancelledBookings").textContent = cancelled;
+    document.getElementById("loyaltyPoints").textContent = active * 120;
+  }
+
+  function renderBookings() {
+    const list = document.getElementById("bookingsList");
+    const search = document.getElementById("searchBooking").value.toLowerCase();
+    const filter = document.getElementById("statusFilter").value;
+
+    let bookings = getBookings();
+
+    bookings = bookings.map(b => ({
+      status: "confirmed",
+      price: "120",
+      payment: "Pay at Hotel",
+      ...b
+    }));
+
+    let filtered = bookings.filter(b => {
+      const text = `${b.code || ""} ${b.name || ""} ${b.room || ""} ${b.guests || ""}`.toLowerCase();
+      const matchSearch = text.includes(search);
+      const matchStatus = filter === "all" || b.status === filter;
+      return matchSearch && matchStatus;
+    });
+
+    renderStats(bookings);
+
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty-box">
+          <h3>No Bookings Found</h3>
+          <p>You do not have matching bookings yet.</p>
+          <br>
+          <a href="book-now.html" class="dash-btn">Create New Booking</a>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = filtered.map((b, index) => `
+      <div class="booking-card">
+        <div class="booking-top">
+          <div>
+            <h3>${b.room || "Deluxe Room"}</h3>
+            <p style="color:#ccc;">Booking Reference: ${b.code || "CTD00000"}</p>
+          </div>
+
+          <span class="status ${b.status === "cancelled" ? "cancelled" : "confirmed"}">
+            ${b.status === "cancelled" ? "Cancelled" : "Confirmed"}
+          </span>
+        </div>
+
+        <div class="booking-details">
+          <div class="detail-box">
+            <span>Guest Name</span>
+            <strong>${b.name || "Guest"}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Check In</span>
+            <strong>${b.checkin || "Not selected"}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Check Out</span>
+            <strong>${b.checkout || "Not selected"}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Guests</span>
+            <strong>${b.guests || "2 Guests"}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Payment</span>
+            <strong>${b.payment}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Estimated Price</span>
+            <strong>$${b.price}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Loyalty Points</span>
+            <strong>120 pts</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Hotel</span>
+            <strong>Citadel Hotel</strong>
+          </div>
+        </div>
+
+        <div class="booking-actions">
+          <button class="dash-btn" onclick="printBooking('${b.code}')">Print Invoice</button>
+          <button class="dash-btn" onclick="downloadBooking('${b.code}')">Download Details</button>
+          ${b.status !== "cancelled" ? `<button class="dash-btn cancel-btn" onclick="cancelBooking('${b.code}')">Cancel Booking</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function cancelBooking(code) {
+    if (!confirm("Are you sure you want to cancel this booking?")) return;
+
+    const bookings = getBookings();
+
+    const updated = bookings.map(b => {
+      if (b.code === code) {
+        return { ...b, status: "cancelled" };
+      }
+      return b;
+    });
+
+    saveBookings(updated);
+    renderBookings();
+  }
+
+  function printBooking(code) {
+    const booking = getBookings().find(b => b.code === code);
+
+    if (!booking) {
+      alert("Booking not found.");
+      return;
+    }
+
+    const invoice = `
+      <html>
+      <head>
+        <title>Citadel Booking Invoice</title>
+        <style>
+          body { font-family: Arial; padding: 40px; }
+          h1 { color: #a87633; }
+          p { font-size: 16px; }
+        </style>
+      </head>
+      <body>
+        <h1>Citadel Hotel</h1>
+        <h2>Booking Invoice</h2>
+        <p><strong>Reference:</strong> ${booking.code}</p>
+        <p><strong>Guest:</strong> ${booking.name}</p>
+        <p><strong>Room:</strong> ${booking.room}</p>
+        <p><strong>Check In:</strong> ${booking.checkin}</p>
+        <p><strong>Check Out:</strong> ${booking.checkout}</p>
+        <p><strong>Guests:</strong> ${booking.guests}</p>
+        <p><strong>Status:</strong> ${booking.status || "confirmed"}</p>
+        <br>
+        <p>Thank you for choosing Citadel Hotel.</p>
+      </body>
+      </html>
+    `;
+
+    const win = window.open("", "_blank");
+    win.document.write(invoice);
+    win.document.close();
+    win.print();
+  }
+
+  function downloadBooking(code) {
+    const booking = getBookings().find(b => b.code === code);
+
+    if (!booking) {
+      alert("Booking not found.");
+      return;
+    }
+
+    const content = `
+Citadel Hotel Booking Details
+
+Reference: ${booking.code}
+Guest Name: ${booking.name}
+Room Type: ${booking.room}
+Check In: ${booking.checkin}
+Check Out: ${booking.checkout}
+Guests: ${booking.guests}
+Status: ${booking.status || "confirmed"}
+
+Thank you for choosing Citadel Hotel.
+    `;
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = `${booking.code}-citadel-booking.txt`;
+    link.click();
+  }
+
+  function clearCancelled() {
+    if (!confirm("Remove all cancelled bookings from this browser?")) return;
+
+    const bookings = getBookings().filter(b => b.status !== "cancelled");
+    saveBookings(bookings);
+    renderBookings();
+  }
+
+  function logout() {
+    localStorage.removeItem("citadelLoggedIn");
+    alert("Logged out successfully.");
+    window.location.href = "account.html";
+  }
+
+  checkLogin();
+  loadGuestName();
+  renderBookings();
+</script>
+
+</body>
+</html>

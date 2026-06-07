@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+     
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account | Citadel Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .auth-wrap {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .auth-card {
+      background: rgba(9, 20, 24, 0.96);
+      border: 1px solid rgba(217, 173, 106, 0.35);
+      border-radius: 18px;
+      padding: 38px;
+      box-shadow: 0 25px 55px rgba(0,0,0,.45);
+    }
+
+    .auth-card h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      font-size: 30px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .auth-note {
+      text-align: center;
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .auth-card input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 8px;
+      color: #fff;
+      outline: none;
+    }
+
+    .auth-card input:focus {
+      border-color: #d9ad6a;
+      box-shadow: 0 0 12px rgba(217,173,106,.18);
+    }
+
+    .gold-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f2c27a, #d9ad6a, #a87633);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+
+    .auth-switch {
+      margin-top: 20px;
+      text-align: center;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .auth-switch button,
+    .forgot-link {
+      background: none;
+      border: none;
+      color: #f2c27a;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .forgot-link {
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      color: #d9ad6a;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="account.html" class="active">My Account</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">
+      CUSTOMER ACCOUNT
+    </h1>
+    <p class="tagline">Sign in if you already have an account. If not, create one.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="auth-wrap">
+
+    <form class="auth-card" id="loginForm">
+      <h3>Sign In</h3>
+      <p class="auth-note">Already have an account? Login below.</p>
+
+      <input id="loginEmail" type="email" placeholder="Email Address" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+
+      <button type="button" class="forgot-link" onclick="forgotPassword()">Forgot Password?</button>
+
+      <button class="gold-btn" type="submit">SIGN IN</button>
+
+   
+
+      <p id="loginMessage" class="message"></p>
+
+      <div class="auth-switch">
+        Don’t have an account?
+        <button type="button" onclick="showSignup()">Create one</button>
+      </div>      
+      <div style="margin-top:25px;padding-top:25px;border-top:1px solid rgba(217,173,106,.15)">
+        <p style="font-size:12px;color:#999;margin-bottom:12px">Hotel Administrator?</p>
+        <button type="button" style="background:rgba(217,173,106,.15);border:1px solid #d9ad6a;color:#d9ad6a;width:100%;padding:10px;border-radius:6px;cursor:pointer;font-size:13px" onclick="location.href='admin.html'">ACCESS ADMIN PANEL</button>
+      </div>    </form>
+
+    <form class="auth-card hidden" id="signupForm">
+      <h3>Create Account</h3>
+      <p class="auth-note">New to Citadel? Create your account.</p>
+
+      <input id="suName" type="text" placeholder="Full Name" required>
+      <input id="suEmail" type="email" placeholder="Email Address" required>
+      <input id="suPassword" type="password" placeholder="Password - minimum 6 characters" required>
+
+      <button class="gold-btn" type="submit">CREATE ACCOUNT</button>
+
+      
+
+      <p id="authMessage" class="message"></p>
+
+      <div class="auth-switch">
+        Already have an account?
+        <button type="button" onclick="showLogin()">Sign in</button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking with premium rooms, fine dining, wellness, events, customer dashboard, secure payment flow, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Hotel</h4>
+      <p><a href="rooms-suites.html">Rooms & Suites</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa & Wellness</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+    </div>
+
+    <div>
+      <h4>Guest Services</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty</a></p>
+      <p><a href="live-chat.html">Live Chat</a></p>
+      <p><a href="faq.html">FAQ</a></p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +1 234 567 8900</p>
+      <p>✉ info@citadelhotel.com</p>
+      <p>📍 123 Citadel Lane, Metropolis</p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+<script>
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("active");
+}
+
+function showSignup() {
+  loginForm.classList.add("hidden");
+  signupForm.classList.remove("hidden");
+}
+
+function showLogin() {
+  signupForm.classList.add("hidden");
+  loginForm.classList.remove("hidden");
+}
+
+signupForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("suName").value.trim();
+  const email = document.getElementById("suEmail").value.trim();
+  const password = document.getElementById("suPassword").value;
+
+  const message = document.getElementById("authMessage");
+
+  if(password.length < 6){
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  const user = {
+    name,
+    email,
+    password
+  };
+
+  localStorage.setItem("citadelUser", JSON.stringify(user));
+  
+  let customers=JSON.parse(localStorage.getItem("citadelCustomers")||"[]");
+  customers.push({name,email,joinDate:new Date().toLocaleDateString(),bookings:0,spent:0});
+  localStorage.setItem("citadelCustomers",JSON.stringify(customers));
+
+  message.textContent =
+    "Account created successfully. You can sign in now.";
+
+  signupForm.reset();
+
+  setTimeout(() => {
+    showLogin();
+  }, 1500);
+});
+
+loginForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const message = document.getElementById("loginMessage");
+
+  const user = JSON.parse(localStorage.getItem("citadelUser"));
+
+  if(!user){
+    message.textContent =
+      "No account found. Please create an account first.";
+    return;
+  }
+
+  if(email === user.email && password === user.password){
+
+    localStorage.setItem("citadelLoggedIn","true");
+
+    message.textContent =
+      "Login successful. Redirecting...";
+
+    setTimeout(() => {
+      window.location.href = "my-bookings.html";
+    }, 1000);
+
+  } else {
+    message.textContent =
+      "Invalid email or password.";
+  }
+});
+
+function forgotPassword() {
+
+  const user = JSON.parse(localStorage.getItem("citadelUser"));
+
+  if(!user){
+    alert("No registered account found.");
+    return;
+  }
+
+  alert(
+    "Demo Mode\n\nRegistered Email: " +
+    user.email +
+    "\nPassword: " +
+    user.password
+  );
+}
+</script>
+</body>
+</html>

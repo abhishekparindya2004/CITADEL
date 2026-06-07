@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+<link rel="icon" type="image/png" href="images/logo.png" /><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Book Now | Citadel Hotel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+  <link rel="stylesheet" href="styles.css">
+</head><body><main class="page">
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+  <nav id="navMenu"><a href="index.html" class="">Home</a><a href="about.html">About</a>
+<a href="rooms-suites.html" class="">Rooms</a>
+<a href="book-now.html" class="active">Book Now</a>
+<a href="restaurant.html" class="">Restaurant</a>
+<a href="spa-wellness.html" class="">Spa</a>
+<a href="events-weddings.html" class="">Events</a>
+<a href="gallery.html" class="">Gallery</a>
+<a href="contact.html" class="">Contact</a></nav>
+  <button class="book-btn" onclick="scrollToBooking()">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">BOOK YOUR STAY</h1>
+    <p class="tagline">Reserve your Citadel experience with our simple booking form.</p>
+  </div>
+</section>
+<style>
+  /* CITADEL LUXURY DATE PICKER */
+
+.flatpickr-calendar {
+    background: #071014 !important;
+    border: 1px solid #d9ad6a !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,.8);
+}
+
+.flatpickr-months {
+    background: #071014 !important;
+}
+
+.flatpickr-current-month {
+    color: #d9ad6a !important;
+    font-family: "Cinzel", serif;
+}
+
+.flatpickr-weekday {
+    color: #d9ad6a !important;
+}
+
+.flatpickr-day {
+    color: white !important;
+    border-radius: 8px;
+}
+
+.flatpickr-day:hover {
+    background: #d9ad6a !important;
+    color: black !important;
+}
+
+.flatpickr-day.selected {
+    background: linear-gradient(
+        135deg,
+        #f2c27a,
+        #d9ad6a,
+        #a87633
+    ) !important;
+
+    color: black !important;
+    border: none !important;
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+    fill: #d9ad6a !important;
+}
+
+.flatpickr-monthDropdown-months,
+.numInput {
+    color: #d9ad6a !important;
+    background: #071014 !important;
+}
+
+.flatpickr-alt-input {
+    background: #071014 !important;
+    border: 1px solid rgba(217,173,106,.3) !important;
+    color: #f2c27a !important;
+    padding: 14px !important;
+    border-radius: 8px !important;
+}
+</style>
+<section class="booking-card" id="booking">
+  <h2 class="section-title">BOOK YOUR STAY</h2>
+  <form id="bookingForm">
+    <div class="booking-row">
+      <div class="field"><label>GUEST NAME</label><input type="text" id="guestName" placeholder="Your name" required></div>
+      <div class="field"><label>CHECK IN</label><input type="text" id="checkin" placeholder="Select Check-In Date" required></div>
+      <div class="field"><label>CHECK OUT</label><input type="text" id="checkout" placeholder="Select Check-Out Date" required></div>
+      <div class="field"><label>GUESTS</label><select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select></div>
+      <div class="field"><label>ROOM TYPE</label><select id="room"><option>Deluxe Room</option><option>Premium Suite</option><option>Family Room</option><option>Presidential Suite</option><option>Garden View Room</option><option>Business Suite</option></select></div>
+    </div>
+    <br><button class="gold-btn" type="submit">CHECK AVAILABILITY</button>
+    <p id="bookingMessage" class="message"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+    <div><h4>Quick Links</h4><p><a href="index.html">Home</a></p><p><a href="about.html">About</a></p><p><a href="rooms-suites.html">Rooms</a></p><p><a href="book-now.html">Book Now</a></p><p><a href="restaurant.html">Restaurant</a></p><p><a href="spa-wellness.html">Spa</a></p></div>
+<div><h4>More Links</h4><p><a href="airport-transfer.html">Airport Transfer</a></p><p><a href="loyalty-membership.html">Loyalty Membership</a></p><p><a href="events-weddings.html">Events & Weddings</a></p><p><a href="gallery.html">Gallery</a></p><p><a href="virtual-tour.html">Virtual Tour</a></p><p><a href="location.html">Location</a></p><p><a href="privacy-policy.html">Privacy Policy</a></p></div>
+<div><h4>Contact</h4><p>📞 +1 234 567 8900</p><p>✉ info@citadelhotel.com</p><p>📍 123 Citadel Lane, Metropolis</p></div>
+  </div>
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+</main><script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+flatpickr("#checkin", {
+    minDate: "today",
+    dateFormat: "F j, Y",
+    altInput: true,
+    altFormat: "F j, Y",
+});
+
+flatpickr("#checkout", {
+    minDate: "today",
+    dateFormat: "F j, Y",
+    altInput: true,
+    altFormat: "F j, Y",
+});
+</script></body></html>

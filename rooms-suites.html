@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Rooms & Suites | Citadel Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .room-card-img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .card{
+      transition:.35s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#d9ad6a;
+      box-shadow:0 18px 45px rgba(217,173,106,.14);
+    }
+
+    footer a{
+      color:#aaa;
+      transition:.3s;
+    }
+
+    footer a:hover{
+      color:#f2c27a;
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html" class="active">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero small">
+  <div class="hero-content">
+    <h1 class="section-title" style="font-size:clamp(38px,6vw,78px);margin-bottom:12px">ROOMS & SUITES</h1>
+    <p class="tagline">Choose elegant rooms, premium suites, family rooms, and presidential luxury.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid">
+
+    <div class="card">
+      <img src="images/ElegantRooms.avif" class="room-card-img" alt="Deluxe Room">
+      <div class="card-content">
+        <h3>Deluxe Room</h3>
+        <p>Premium comfort, elegant design, ensuite bathroom, WiFi, breakfast options, and 24/7 service.</p>
+        <div class="price">$120 / night</div>
+        <button onclick="openRoomDetail('deluxe')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/PremiumSuite.avif" class="room-card-img" alt="Premium Suite">
+      <div class="card-content">
+        <h3>Premium Suite</h3>
+        <p>Spacious premium comfort with elegant interiors, lounge space, ensuite bathroom, WiFi, and 24/7 service.</p>
+        <div class="price">$180 / night</div>
+        <button onclick="openRoomDetail('premium')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/BusinessSuite.avif" class="room-card-img" alt="Family Room">
+      <div class="card-content">
+        <h3>Family Room</h3>
+        <p>Comfortable family-focused room with spacious layout, ensuite bathroom, WiFi, breakfast options, and 24/7 service.</p>
+        <div class="price">$210 / night</div>
+        <button onclick="openRoomDetail('family')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/PresidentialSuite.avif" class="room-card-img" alt="Presidential Suite">
+      <div class="card-content">
+        <h3>Presidential Suite</h3>
+        <p>Premium presidential luxury with spacious interiors, exclusive comfort, elegant bathroom, WiFi, and 24/7 service.</p>
+        <div class="price">$350 / night</div>
+        <button onclick="openRoomDetail('presidential')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/GardenViewRoom.avif" class="room-card-img" alt="Garden View Room">
+      <div class="card-content">
+        <h3>Garden View Room</h3>
+        <p>Peaceful garden-view room with premium comfort, elegant design, ensuite bathroom, WiFi, and breakfast options.</p>
+        <div class="price">$150 / night</div>
+        <button onclick="openRoomDetail('garden')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/FamilyRoom.avif" class="room-card-img" alt="Business Suite">
+      <div class="card-content">
+        <h3>Business Suite</h3>
+        <p>Business-friendly suite with elegant comfort, workspace, ensuite bathroom, WiFi, breakfast options, and 24/7 service.</p>
+        <div class="price">$220 / night</div>
+        <button onclick="openRoomDetail('business')" class="outline-btn">View Details & Book</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="rooms-suites.html">Rooms</a></p>
+      <p><a href="book-now.html">Book Now</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa</a></p>
+    </div>
+
+    <div>
+      <h4>More Links</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty Membership</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+      <p><a href="gallery.html">Gallery</a></p>
+      <p><a href="virtual-tour.html">Virtual Tour</a></p>
+      <p><a href="location.html">Location</a></p>
+      <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+
+
+      <p><a href="tel:+12345678900">📞 +1 234 567 8900</a></p>
+      <p><a href="mailto:info@citadelhotel.com">✉ info@citadelhotel.com</a></p>
+      <p><a href="contact.html">📍 123 Citadel Lane, Metropolis</a></p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  function openRoomDetail(roomKey) {
+    window.location.href = "room-detail.html?room=" + roomKey;
+  }
+</script>
+
+</body>
+</html>

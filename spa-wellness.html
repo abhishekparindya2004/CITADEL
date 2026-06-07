@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="images/logo.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Spa & Wellness | Citadel Hotel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .spa-hero {
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 7% 80px;
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(7,16,20,.95)),
+        url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1800&q=80") center/cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spa-hero::before,
+    .spa-hero::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 1px solid rgba(217,173,106,.25);
+      animation: floatGlow 7s infinite ease-in-out;
+    }
+
+    .spa-hero::before { top: 18%; left: 8%; }
+    .spa-hero::after { right: 8%; bottom: 15%; animation-delay: 2s; }
+
+    @keyframes floatGlow {
+      0%,100% { transform: translateY(0) scale(1); opacity: .45; }
+      50% { transform: translateY(-22px) scale(1.08); opacity: .85; }
+    }
+
+    .hero-content { position: relative; z-index: 3; }
+
+    .spa-badge {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid rgba(217,173,106,.45);
+      color: #f2c27a;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      letter-spacing: 2px;
+      font-family: "Cinzel", serif;
+      background: rgba(7,16,20,.65);
+    }
+
+    .spa-showcase {
+      background:
+        radial-gradient(circle at top, rgba(217,173,106,.12), transparent 45%),
+        #071014;
+    }
+
+    .animated-divider {
+      max-width: 1200px;
+      margin: 20px auto 55px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d9ad6a, transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .animated-divider::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 100%;
+      background: #f2c27a;
+      left: -140px;
+      animation: shineLine 3s infinite linear;
+    }
+
+    @keyframes shineLine { to { left: 100%; } }
+
+    .spa-card-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .spa-card {
+      position: relative;
+      min-height: 410px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(217,173,106,.35);
+      box-shadow: 0 25px 55px rgba(0,0,0,.45);
+      transition: .4s;
+      background: #091418;
+    }
+
+    .spa-card:hover {
+      transform: translateY(-10px);
+      border-color: #d9ad6a;
+      box-shadow: 0 25px 65px rgba(217,173,106,.2);
+    }
+
+    .spa-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1);
+      transition: 1.1s;
+      opacity: .78;
+    }
+
+    .spa-card:hover::before { transform: scale(1.12); }
+
+    .aroma::before {
+      background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.80)),
+        url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .steam::before {
+      background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.80)),
+        url("https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .wellness::before {
+      background-image:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.80)),
+        url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .spa-card-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px;
+      z-index: 2;
+      background: linear-gradient(transparent, rgba(7,16,20,.96) 25%);
+    }
+
+    .spa-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(217,173,106,.15);
+      border: 1px solid rgba(217,173,106,.45);
+      color: #f2c27a;
+      font-size: 28px;
+      margin-bottom: 15px;
+      animation: pulseIcon 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseIcon {
+      0%,100% { box-shadow: 0 0 0 rgba(217,173,106,0); }
+      50% { box-shadow: 0 0 25px rgba(217,173,106,.3); }
+    }
+
+    .spa-card h3,
+    .package-card h3,
+    .booking-card h3 {
+      font-family: "Cinzel", serif;
+      color: #d9ad6a;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .spa-card p,
+    .package-card p,
+    .booking-card p {
+      color: #ddd;
+      font-size: 14px;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .outline-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border: 1px solid rgba(217,173,106,.5);
+      color: #d9ad6a;
+      background: rgba(7,16,20,.7);
+      border-radius: 8px;
+      transition: .3s;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .outline-btn:hover {
+      background: #d9ad6a;
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+    .packages-section {
+      background: linear-gradient(180deg, #071014, #05090c);
+    }
+
+    .package-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .package-card,
+    .booking-card {
+      background:
+        radial-gradient(circle at top left, rgba(242,194,122,.12), transparent 38%),
+        rgba(9,20,24,.96);
+      border: 1px solid rgba(217,173,106,.28);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 45px rgba(0,0,0,.28);
+      transition: .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(217,173,106,.08);
+      right: -35px;
+      top: -35px;
+      transition: .4s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-8px);
+      border-color: #d9ad6a;
+    }
+
+    .package-card:hover::after { transform: scale(1.4); }
+
+    .package-card ul {
+      list-style: none;
+      margin: 18px 0;
+      color: #ccc;
+      font-size: 14px;
+      line-height: 2;
+      padding-left: 0;
+    }
+
+    .package-card li::before {
+      content: "✦ ";
+      color: #f2c27a;
+    }
+
+    .booking-section {
+      background:
+        radial-gradient(circle at bottom right, rgba(217,173,106,.1), transparent 35%),
+        #071014;
+    }
+
+    .booking-wrap {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .wellness-note {
+      display: grid;
+      align-content: center;
+      background:
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.75)),
+        url("https://images.unsplash.com/photo-1598901865264-4f6e271a5e3a?auto=format&fit=crop&w=900&q=80") center/cover;
+      border: 1px solid rgba(217,173,106,.28);
+      border-radius: 20px;
+      padding: 35px;
+      min-height: 420px;
+    }
+
+    .wellness-note h3 {
+      color: #f2c27a;
+      font-family: "Cinzel", serif;
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .wellness-note p {
+      color: #eee;
+      line-height: 1.8;
+    }
+
+    .booking-card input,
+    .booking-card select,
+    .booking-card textarea {
+      width: 100%;
+      background: #071014;
+      border: 1px solid rgba(217,173,106,.25);
+      border-radius: 8px;
+      padding: 14px;
+      color: #fff;
+      outline: none;
+      margin-bottom: 14px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .booking-card textarea {
+      min-height: 95px;
+      resize: none;
+    }
+
+    .booking-card input:focus,
+    .booking-card select:focus,
+    .booking-card textarea:focus {
+      border-color: #d9ad6a;
+      box-shadow: 0 0 14px rgba(217,173,106,.18);
+    }
+
+    .gold-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg,#f2c27a,#d9ad6a,#a87633);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(217,173,106,.25);
+    }
+
+    .message {
+      color: #d9ad6a;
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    @media(max-width: 900px) {
+      .spa-card-grid,
+      .package-grid,
+      .booking-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .spa-card { min-height: 430px; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html">CITADEL</a>
+
+  <nav id="navMenu">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="rooms-suites.html">Rooms</a>
+    <a href="book-now.html">Book Now</a>
+    <a href="restaurant.html">Restaurant</a>
+    <a href="spa-wellness.html" class="active">Spa</a>
+    <a href="events-weddings.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <button class="book-btn" onclick="location.href='book-now.html'">BOOK NOW</button>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="spa-hero">
+  <div class="hero-content">
+    <span class="spa-badge">CITADEL WELLNESS</span>
+    <h1 class="section-title" style="font-size:clamp(42px,7vw,82px);margin-bottom:12px">
+      SPA & WELLNESS
+    </h1>
+    <p class="tagline">Relax with signature treatments, steam rooms, massages, and wellness packages.</p>
+  </div>
+</section>
+
+<section class="section spa-showcase">
+  <h2 class="section-title">RELAX AT CITADEL</h2>
+  <p class="section-subtitle">
+    Restore your body and mind with luxury spa treatments, calming wellness spaces, and personalized care.
+  </p>
+
+  <div class="animated-divider"></div>
+
+  <div class="spa-card-grid">
+    <div class="spa-card aroma">
+      <div class="spa-card-content">
+        <div class="spa-icon">🌿</div>
+        <h3>Aroma Massage</h3>
+        <p>Relaxing aroma therapy with calming oils, peaceful ambience, and expert therapist care.</p>
+        <a href="#spa-booking" class="outline-btn">Book Massage</a>
+      </div>
+    </div>
+
+    <div class="spa-card steam">
+      <div class="spa-card-content">
+        <div class="spa-icon">♨️</div>
+        <h3>Steam & Sauna</h3>
+        <p>Warm steam rooms and sauna therapy designed to refresh, detox, and deeply relax.</p>
+        <a href="#spa-booking" class="outline-btn">Reserve Session</a>
+      </div>
+    </div>
+
+    <div class="spa-card wellness">
+      <div class="spa-card-content">
+        <div class="spa-icon">🧘</div>
+        <h3>Wellness Package</h3>
+        <p>Complete wellness experiences combining massage, relaxation, steam, and mindful care.</p>
+        <a href="#spa-booking" class="outline-btn">View Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section packages-section">
+  <h2 class="section-title">WELLNESS PACKAGES</h2>
+  <p class="section-subtitle">
+    Choose a calming spa journey designed for comfort, balance, and luxury relaxation.
+  </p>
+
+  <div class="package-grid">
+    <div class="package-card">
+      <h3>Aroma Massage</h3>
+      <p>Citadel provides a polished, luxury-focused wellness experience with friendly therapists, elegant spaces, and reliable support for every guest.</p>
+      <ul>
+        <li>60-minute aroma therapy massage</li>
+        <li>Calming oils and soft lighting</li>
+        <li>Relaxation lounge access</li>
+      </ul>
+      <a class="outline-btn" href="#spa-booking">Book Now</a>
+    </div>
+
+    <div class="package-card">
+      <h3>Steam & Sauna</h3>
+      <p>Citadel provides a polished, luxury-focused wellness experience with friendly therapists, elegant spaces, and reliable support for every guest.</p>
+      <ul>
+        <li>Private steam room access</li>
+        <li>Sauna and detox session</li>
+        <li>Refreshing herbal drink</li>
+      </ul>
+      <a class="outline-btn" href="#spa-booking">Book Now</a>
+    </div>
+
+    <div class="package-card">
+      <h3>Wellness Package</h3>
+      <p>Citadel provides a polished, luxury-focused wellness experience with friendly therapists, elegant spaces, and reliable support for every guest.</p>
+      <ul>
+        <li>Massage + steam combination</li>
+        <li>Mindful relaxation support</li>
+        <li>Premium wellness amenities</li>
+      </ul>
+      <a class="outline-btn" href="#spa-booking">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="section booking-section" id="spa-booking">
+  <h2 class="section-title">SPA RESERVATION</h2>
+  <p class="section-subtitle">
+    Book your wellness session at Citadel Spa.
+  </p>
+
+  <div class="booking-wrap">
+    <div class="wellness-note">
+      <h3>Peaceful Wellness</h3>
+      <p>
+        Our spa is designed to help you slow down, breathe, and feel restored. Choose your treatment,
+        preferred time, and special notes — our wellness team will prepare your experience.
+      </p>
+    </div>
+
+    <form class="booking-card" id="spaForm">
+      <h3>Book A Spa Session</h3>
+
+      <input type="text" id="guestName" placeholder="Guest Name" required>
+      <input type="email" id="guestEmail" placeholder="Email Address" required>
+
+      <select id="treatmentType" required>
+        <option value="">Select Treatment</option>
+        <option>Aroma Massage</option>
+        <option>Steam & Sauna</option>
+        <option>Wellness Package</option>
+        <option>Couple Spa Session</option>
+      </select>
+
+      <input type="date" id="spaDate" required>
+      <input type="time" id="spaTime" required>
+
+      <select id="duration" required>
+        <option value="">Session Duration</option>
+        <option>30 Minutes</option>
+        <option>60 Minutes</option>
+        <option>90 Minutes</option>
+        <option>Full Wellness Package</option>
+      </select>
+
+      <textarea id="specialNote" placeholder="Special requests, health notes, or preferences..."></textarea>
+
+      <button class="gold-btn" type="submit">CONFIRM SPA BOOKING</button>
+      <p class="message" id="spaMessage"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CITADEL</div>
+      <p>Luxury hotel booking experience with premium comfort, elegant rooms, fine dining, wellness, and unforgettable hospitality.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="rooms-suites.html">Rooms</a></p>
+      <p><a href="book-now.html">Book Now</a></p>
+      <p><a href="restaurant.html">Restaurant</a></p>
+      <p><a href="spa-wellness.html">Spa</a></p>
+    </div>
+
+    <div>
+      <h4>More Links</h4>
+      <p><a href="airport-transfer.html">Airport Transfer</a></p>
+      <p><a href="loyalty-membership.html">Loyalty Membership</a></p>
+      <p><a href="events-weddings.html">Events & Weddings</a></p>
+      <p><a href="gallery.html">Gallery</a></p>
+      <p><a href="virtual-tour.html">Virtual Tour</a></p>
+      <p><a href="location.html">Location</a></p>
+      <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    </div>
+
+
+      <p>📞 +1 234 567 8900</p>
+      <p>✉ info@citadelhotel.com</p>
+      <p>📍 123 Citadel Lane, Metropolis</p>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 Citadel Hotel. All Rights Reserved.</div>
+</footer>
+
+</main>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+  }
+
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("spaDate").min = today;
+
+  document.getElementById("spaForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("guestName").value.trim();
+    const email = document.getElementById("guestEmail").value.trim();
+    const treatment = document.getElementById("treatmentType").value;
+    const date = document.getElementById("spaDate").value;
+    const time = document.getElementById("spaTime").value;
+    const duration = document.getElementById("duration").value;
+    const note = document.getElementById("specialNote").value.trim();
+
+    const reservation = {
+      name,
+      email,
+      treatment,
+      date,
+      time,
+      duration,
+      note,
+      code: "SPA" + Math.floor(10000 + Math.random() * 90000)
+    };
+
+    const reservations = JSON.parse(localStorage.getItem("citadelSpaReservations")) || [];
+    reservations.push(reservation);
+    localStorage.setItem("citadelSpaReservations", JSON.stringify(reservations));
+
+    document.getElementById("spaMessage").textContent =
+      "Spa booking confirmed! Reference: " + reservation.code;
+
+    this.reset();
+    document.getElementById("spaDate").min = today;
+  });
+</script>
+
+</body>
+</html>
